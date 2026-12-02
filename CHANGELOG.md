@@ -1,5 +1,11 @@
 # github-vscode-theme
 
+## 6.4.0
+
+### Minor Changes
+
+- [#437](https://github.com/primer/github-vscode-theme/pull/437) [`f8ae43e`](https://github.com/primer/github-vscode-theme/commit/f8ae43e0e48946b4eaa688811c792f78d49b137d) Thanks [@svilenmarkov](https://github.com/svilenmarkov)! - Improve log level colors. Using red for error/fatal, orange for warning.
+
 ## 6.3.5
 
 ### Patch Changes
