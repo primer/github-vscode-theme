@@ -87,13 +87,13 @@
     "chroma-js": "^2.1.2",
     "color": "^3.1.2",
     "nodemon": "^2.0.3",
-    "vsce": "^1.100.1"
+    "@vscode/vsce": "^4.1.1"
   },
   "scripts": {
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
     "package": "vsce package -o ./build/github-vscode-theme.vsix",
-    "prepublishOnly": "npm run build && vsce publish",
+    "prepublishOnly": "npm run build && vsce publish --oidc",
     "release": "changeset publish"
   },
   "__metadata": {
