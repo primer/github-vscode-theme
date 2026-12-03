@@ -84,16 +84,16 @@
     "@changesets/changelog-github": "^0.4.1",
     "@changesets/cli": "^2.17.0",
     "@primer/primitives": "7.10.0",
+    "@vscode/vsce": "^4.1.1",
     "chroma-js": "^2.1.2",
     "color": "^3.1.2",
-    "nodemon": "^2.0.3",
-    "@vscode/vsce": "^4.1.1"
+    "nodemon": "^2.0.3"
   },
   "scripts": {
     "start": "nodemon --watch src src/index.js",
     "build": "node src/index.js && mkdir -p build",
     "package": "vsce package -o ./build/github-vscode-theme.vsix",
-    "prepublishOnly": "npm run build && vsce publish --oidc",
+    "prepublishOnly": "npm run build && npm_config_json=false vsce publish --oidc",
     "release": "changeset publish"
   },
   "__metadata": {
