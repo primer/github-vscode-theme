@@ -1,5 +1,11 @@
 # github-vscode-theme
 
+## 6.4.1
+
+### Patch Changes
+
+- [#441](https://github.com/primer/github-vscode-theme/pull/441) [`45ab18107f5a0fb56b4a9ee85d3cf78a32f13915`](https://github.com/primer/github-vscode-theme/commit/45ab18107f5a0fb56b4a9ee85d3cf78a32f13915) Thanks [@simurai](https://github.com/simurai)! - Switch from yarn to npm and publish with trusted publishing (OIDC)
+
 ## 6.4.0
 
 ### Minor Changes
