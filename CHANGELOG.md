@@ -1,5 +1,19 @@
 # github-vscode-theme
 
+## 6.5.0
+
+### Minor Changes
+
+- [#386](https://github.com/primer/github-vscode-theme/pull/386) [`0e9b13ece2e003f3472703fd639f3cffd1cd69fa`](https://github.com/primer/github-vscode-theme/commit/0e9b13ece2e003f3472703fd639f3cffd1cd69fa) Thanks [@Lengyue57](https://github.com/Lengyue57)! - Adjust css highlights
+
+### Patch Changes
+
+- [#372](https://github.com/primer/github-vscode-theme/pull/372) [`84734a7ba9f03805a42f89534ba5c1e9dde98513`](https://github.com/primer/github-vscode-theme/commit/84734a7ba9f03805a42f89534ba5c1e9dde98513) Thanks [@xeaone](https://github.com/xeaone)! - Fix syntax highlight for js/ts with export default
+
+- [#433](https://github.com/primer/github-vscode-theme/pull/433) [`28f8704f39c83345f2774cce2c77595daadb02f2`](https://github.com/primer/github-vscode-theme/commit/28f8704f39c83345f2774cce2c77595daadb02f2) Thanks [@robertruse](https://github.com/robertruse)! - Update the foreground color for the `GitHub Dark Dimmed` theme variant
+
+- [#398](https://github.com/primer/github-vscode-theme/pull/398) [`865182b6f3c391386e82f2d1a035afe970d9de3b`](https://github.com/primer/github-vscode-theme/commit/865182b6f3c391386e82f2d1a035afe970d9de3b) Thanks [@michael-wolfenden](https://github.com/michael-wolfenden)! - Allow previewing themes from the README
+
 ## 6.4.1
 
 ### Patch Changes
