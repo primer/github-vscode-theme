@@ -1,5 +1,5 @@
 ---
-"github-vscode-theme": patch
+"github-vscode-theme": minor
 ---
 
 Adjust css highlights
