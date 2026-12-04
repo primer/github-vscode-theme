@@ -6,6 +6,9 @@ on:
       - 'test/**'
 jobs:
   comment:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -40,6 +43,9 @@ jobs:
 
   diff:
     needs: comment
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
