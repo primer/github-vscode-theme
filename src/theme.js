@@ -353,6 +353,7 @@ function getTheme({ theme, name }) {
           "variable.other.enummember",
           "variable.language",
           "entity",
+          "entity.name.tag.wildcard",
         ],
         settings: {
           foreground: lightDark(scale.blue[6], scale.blue[2])
@@ -376,14 +377,20 @@ function getTheme({ theme, name }) {
           "meta.tag.attributes",
           "entity.name.constant",
           "meta.object.member",
-          "meta.embedded.expression"
+          "meta.embedded.expression",
+          "support.constant.property-value.css",
+          "constant.other.color.rgb-value",
+          "support.constant.color",
         ],
         settings: {
           foreground: color.fg.default,
         },
       },
       {
-        "scope": "entity.name.function",
+        "scope": [
+          "entity.name.function",
+          "support.function",
+        ],
         "settings": {
           foreground: lightDark(scale.purple[5], scale.purple[2])
         }
