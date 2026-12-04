@@ -1,5 +1,5 @@
 ---
-"github-vsggit code-theme": patch
+'github-vscode-theme': patch
 ---
 
 Update the foreground color for the `GitHub Dark Dimmed` theme variant
