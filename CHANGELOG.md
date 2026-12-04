@@ -1,5 +1,23 @@
 # github-vscode-theme
 
+## 6.4.1
+
+### Patch Changes
+
+- [#441](https://github.com/primer/github-vscode-theme/pull/441) [`45ab18107f5a0fb56b4a9ee85d3cf78a32f13915`](https://github.com/primer/github-vscode-theme/commit/45ab18107f5a0fb56b4a9ee85d3cf78a32f13915) Thanks [@simurai](https://github.com/simurai)! - Switch from yarn to npm and publish with trusted publishing (OIDC)
+
+## 6.4.0
+
+### Minor Changes
+
+- [#437](https://github.com/primer/github-vscode-theme/pull/437) [`f8ae43e`](https://github.com/primer/github-vscode-theme/commit/f8ae43e0e48946b4eaa688811c792f78d49b137d) Thanks [@svilenmarkov](https://github.com/svilenmarkov)! - Improve log level colors. Using red for error/fatal, orange for warning.
+
+## 6.3.5
+
+### Patch Changes
+
+- [#395](https://github.com/primer/github-vscode-theme/pull/395) [`b7991c4`](https://github.com/primer/github-vscode-theme/commit/b7991c42030126bdaf68f6cdeaefcee5a8d8d876) Thanks [@Damovisa](https://github.com/Damovisa)! - Fix inline code block contrast for High Contrast theme.
+
 ## 6.3.4
 
 ### Patch Changes

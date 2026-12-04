@@ -6,6 +6,9 @@ on:
       - 'test/**'
 jobs:
   comment:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -40,6 +43,9 @@ jobs:
 
   diff:
     needs: comment
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -54,19 +60,20 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v2
         with:
-          node-version: 14
+          node-version: 22
 
       - name: Install dependencies
-        run: yarn
+        run: npm ci
 
       - name: Build
-        run: yarn build
+        run: npm run build
 
+      # Use `npm install` because the base branch may not have a package-lock.json yet
       - name: Install dependencies (base)
-        run: pushd base; yarn; popd
+        run: pushd base; npm install; popd
 
       - name: Build (base)
-        run: pushd base; yarn build; popd
+        run: pushd base; npm run build; popd
 
       - name: Diff
         uses: primer/comment-token-update@main
