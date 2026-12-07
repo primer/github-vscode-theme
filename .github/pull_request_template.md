@@ -10,7 +10,7 @@ Please provide before/after screenshots or videos for any visual changes.
 
 ### Code snippet
 
-If the changes are about syntax highlighting, please paste the same code snippet used in the the screenshots/videos. So we don't need to type it out when testing and we can also see how GitHub renders it.
+If the changes are about syntax highlighting, please paste the same code snippet used in the screenshots/videos. So we don't need to type it out when testing and we can also see how GitHub renders it.
 
 ```js
 const example = true;
