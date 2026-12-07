@@ -1,5 +1,37 @@
 # github-vscode-theme
 
+## 6.5.0
+
+### Minor Changes
+
+- [#386](https://github.com/primer/github-vscode-theme/pull/386) [`0e9b13ece2e003f3472703fd639f3cffd1cd69fa`](https://github.com/primer/github-vscode-theme/commit/0e9b13ece2e003f3472703fd639f3cffd1cd69fa) Thanks [@Lengyue57](https://github.com/Lengyue57)! - Adjust css highlights
+
+### Patch Changes
+
+- [#372](https://github.com/primer/github-vscode-theme/pull/372) [`84734a7ba9f03805a42f89534ba5c1e9dde98513`](https://github.com/primer/github-vscode-theme/commit/84734a7ba9f03805a42f89534ba5c1e9dde98513) Thanks [@xeaone](https://github.com/xeaone)! - Fix syntax highlight for js/ts with export default
+
+- [#433](https://github.com/primer/github-vscode-theme/pull/433) [`28f8704f39c83345f2774cce2c77595daadb02f2`](https://github.com/primer/github-vscode-theme/commit/28f8704f39c83345f2774cce2c77595daadb02f2) Thanks [@robertruse](https://github.com/robertruse)! - Update the foreground color for the `GitHub Dark Dimmed` theme variant
+
+- [#398](https://github.com/primer/github-vscode-theme/pull/398) [`865182b6f3c391386e82f2d1a035afe970d9de3b`](https://github.com/primer/github-vscode-theme/commit/865182b6f3c391386e82f2d1a035afe970d9de3b) Thanks [@michael-wolfenden](https://github.com/michael-wolfenden)! - Allow previewing themes from the README
+
+## 6.4.1
+
+### Patch Changes
+
+- [#441](https://github.com/primer/github-vscode-theme/pull/441) [`45ab18107f5a0fb56b4a9ee85d3cf78a32f13915`](https://github.com/primer/github-vscode-theme/commit/45ab18107f5a0fb56b4a9ee85d3cf78a32f13915) Thanks [@simurai](https://github.com/simurai)! - Switch from yarn to npm and publish with trusted publishing (OIDC)
+
+## 6.4.0
+
+### Minor Changes
+
+- [#437](https://github.com/primer/github-vscode-theme/pull/437) [`f8ae43e`](https://github.com/primer/github-vscode-theme/commit/f8ae43e0e48946b4eaa688811c792f78d49b137d) Thanks [@svilenmarkov](https://github.com/svilenmarkov)! - Improve log level colors. Using red for error/fatal, orange for warning.
+
+## 6.3.5
+
+### Patch Changes
+
+- [#395](https://github.com/primer/github-vscode-theme/pull/395) [`b7991c4`](https://github.com/primer/github-vscode-theme/commit/b7991c42030126bdaf68f6cdeaefcee5a8d8d876) Thanks [@Damovisa](https://github.com/Damovisa)! - Fix inline code block contrast for High Contrast theme.
+
 ## 6.3.4
 
 ### Patch Changes
