@@ -1,10 +1,21 @@
-Describe your changes here.
-
 Closes # (type the issue number after # if applicable; otherwise remove this line)
 
-### Screenshots
+### Changes
 
-Please provide before/after screenshots for any visual changes
+Describe your changes here.
+
+### Screenshot
+
+Please provide before/after screenshots or videos for any visual changes.
+
+### Code snippet
+
+If the changes are about syntax highlighting, please paste the same code snippet used in the screenshots/videos. So we don't need to type it out when testing and we can also see how GitHub renders it.
+
+```js
+const example = true;
+console.log(example);
+```
 
 ### Merge checklist
 

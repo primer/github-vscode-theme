@@ -13,7 +13,7 @@ body:
     id: description
     attributes:
       label: Description
-      description: "Tell us more about the problem that you're running into. If possible attach a screenshot or video."
+      description: "Tell us more about the problem that you're running into."
       placeholder: What did you see? What did you expect to see?
     validations:
       required: true
@@ -27,23 +27,36 @@ body:
         2. Click on '....'
         3. Scroll down to '....'
         4. Type '....'
-    validations:
-      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: 'Attach a screenshot or video if possible.'
+      placeholder: Drag and drop here
+  - type: textarea
+    id: code
+    attributes:
+      label: Example code
+      description: If you post a screenshot, include the code snippet here too. So we don't need to type it and we can see how GitHub renders it.
+      placeholder: |
+        ```js
+        const example = true;
+        console.log(example);
+        ```
   - type: input
     id: version
     attributes:
       label: Version
       description: 'What version of `github-vscode-theme` are you using?'
       placeholder: v6.3.2
-    validations:
-      required: true
   - type: dropdown
     id: theme
     attributes:
       label: Theme
-      description: In which themes(s) are you experiencing the issue?
+      description: In which theme(s) are you experiencing the issue?
       multiple: true
       options:
+        - All GitHub themes
         - GitHub Light Default
         - GitHub Light High Contrast
         - GitHub Light Colorblind
