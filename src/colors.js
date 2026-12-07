@@ -1,15 +1,9 @@
-const lightColors = require("@primer/primitives/dist/json/colors/light.json");
-const lightHighContrastColors = require("@primer/primitives/dist/json/colors/light_high_contrast.json");
-const lightColorblindColors = require("@primer/primitives/dist/json/colors/light_colorblind.json");
-const darkColors = require("@primer/primitives/dist/json/colors/dark.json");
-const darkHighContrastColors = require("@primer/primitives/dist/json/colors/dark_high_contrast.json");
-const darkColorblindColors = require("@primer/primitives/dist/json/colors/dark_colorblind.json");
-const dimmedColors = require("@primer/primitives/dist/json/colors/dark_dimmed.json");
+const path = "@primer/primitives/dist/json/colors/";
 
 function getColors(theme) {
-
-  switch(theme) {
-    case "light":
+  switch (theme) {
+    case "light": {
+      const lightColors = require(`${path}light.json`);
 
       // Temp override until Primitives are updated
       lightColors.success.emphasis = "#1f883d";
@@ -19,11 +13,13 @@ function getColors(theme) {
       lightColors.fg.muted = "#656d76";
 
       return lightColors;
+    }
     case "light_high_contrast":
-      return lightHighContrastColors;
+      return require(`${path}light_high_contrast.json`);
     case "light_colorblind":
-        return lightColorblindColors;
-    case "dark":
+      return require(`${path}light_colorblind.json`);
+    case "dark": {
+      const darkColors = require(`${path}dark.json`);
 
       // Temp override until Primitives are updated
       darkColors.fg.default = "#e6edf3";
@@ -35,15 +31,19 @@ function getColors(theme) {
       darkColors.sponsors.subtle = "rgba(219, 97, 162, 0.1)";
 
       return darkColors;
+    }
     case "dark_high_contrast":
-      return darkHighContrastColors;
+      return require(`${path}dark_high_contrast.json`);
     case "dark_colorblind":
-      return darkColorblindColors;
-    case "dark_dimmed":
+      return require(`${path}dark_colorblind.json`);
+    case "dark_dimmed": {
+      const dimmedColors = require(`${path}dark_dimmed.json`);
+
       // Temp override until Primitives are updated
       dimmedColors.fg.default = "#d1d7e0";
 
       return dimmedColors;
+    }
     default:
       throw new Error(`Colors are missing for value: ${theme}`);
   }
