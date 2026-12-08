@@ -5,7 +5,7 @@ const { getColors } = require("./colors");
 // There are multiple ways to define what color is used:
 
 // 1. Global variable
-//    e.g. "textLink.foreground": color.fg.default,
+//    e.g. "textLink.foreground": color("fgColor-default"),
 // 2. Color scale
 //    e.g. "textLink.foreground": scale.blue[5],
 // 3. Per theme. Useful when a certain theme needs an exception
@@ -14,9 +14,10 @@ const { getColors } = require("./colors");
 function getTheme({ theme, name }) {
 
   const themes = (options) => options[theme]; // Usage: themes({ light: "lightblue", light_high_contrast: "lightblue", light_colorblind: "lightblue", dark: "darkblue", dark_high_contrast: "darkblue", dark_colorblind: "darkblue", dark_dimmed: "royalblue" })
-  const rawColors = getColors(theme)
-  const color = changeColorToHexAlphas(rawColors)
-  const scale = color.scale; // Usage: scale.blue[6]
+  const { color, scale } = getColors(theme); // Usage: scale.blue[6]
+
+  // The dimmed accent token falls below 4.5:1 against the editor background.
+  const accentForeground = theme === "dark_dimmed" ? scale.blue[3] : color("fgColor-accent");
 
   const onlyDark = (color) => {
     return themes({ dark: color, dark_high_contrast: color, dark_colorblind: color, dark_dimmed: color })
@@ -41,173 +42,173 @@ function getTheme({ theme, name }) {
   return {
     name: name,
     colors: {
-      focusBorder          : color.accent.emphasis,
-      foreground           : color.fg.default,
-      descriptionForeground: color.fg.muted,
-      errorForeground      : color.danger.fg,
+      focusBorder          : color("focus-outline-color"),
+      foreground           : color("fgColor-default"),
+      descriptionForeground: color("fgColor-muted"),
+      errorForeground      : color("fgColor-danger"),
 
-      "textLink.foreground"      : color.accent.fg,
-      "textLink.activeForeground": color.accent.fg,
-      "textBlockQuote.background": color.canvas.inset,
-      "textBlockQuote.border"    : color.border.default,
-      "textCodeBlock.background" : color.neutral.muted,
-      "textPreformat.foreground" : color.fg.muted,
-      "textPreformat.background" : color.neutral.muted,
-      "textSeparator.foreground" : color.border.muted,
+      "textLink.foreground"      : accentForeground,
+      "textLink.activeForeground": accentForeground,
+      "textBlockQuote.background": color("bgColor-inset"),
+      "textBlockQuote.border"    : color("borderColor-default"),
+      "textCodeBlock.background" : color("control-transparent-bgColor-active"),
+      "textPreformat.foreground" : color("fgColor-muted"),
+      "textPreformat.background" : color("control-transparent-bgColor-active"),
+      "textSeparator.foreground" : color("borderColor-muted"),
 
-      "icon.foreground"           : color.fg.muted,
-      "keybindingLabel.foreground": color.fg.default,
+      "icon.foreground"           : color("fgColor-muted"),
+      "keybindingLabel.foreground": color("fgColor-default"),
 
-      "button.background"     : color.btn.primary.bg,
-      "button.foreground"     : color.btn.primary.text,
-      "button.hoverBackground": color.btn.primary.hoverBg,
+      "button.background"     : color("button-primary-bgColor-rest"),
+      "button.foreground"     : color("button-primary-fgColor-rest"),
+      "button.hoverBackground": color("button-primary-bgColor-hover"),
 
-      "button.secondaryBackground"     : color.btn.activeBg,
-      "button.secondaryForeground"     : color.btn.text,
-      "button.secondaryHoverBackground": color.btn.hoverBg,
+      "button.secondaryBackground"     : color("button-default-bgColor-active"),
+      "button.secondaryForeground"     : color("button-default-fgColor-rest"),
+      "button.secondaryHoverBackground": color("button-default-bgColor-hover"),
 
-      "checkbox.background": color.canvas.subtle,
-      "checkbox.border"    : color.border.default,
+      "checkbox.background": color("bgColor-muted"),
+      "checkbox.border"    : color("borderColor-default"),
 
-      "dropdown.background"    : color.canvas.overlay,
-      "dropdown.border"        : color.border.default,
-      "dropdown.foreground"    : color.fg.default,
-      "dropdown.listBackground": color.canvas.overlay,
+      "dropdown.background"    : color("overlay-bgColor"),
+      "dropdown.border"        : color("borderColor-default"),
+      "dropdown.foreground"    : color("fgColor-default"),
+      "dropdown.listBackground": color("overlay-bgColor"),
 
-      "input.background"           : color.canvas.default,
-      "input.border"               : color.border.default,
-      "input.foreground"           : color.fg.default,
-      "input.placeholderForeground": color.fg.subtle,
+      "input.background"           : color("bgColor-default"),
+      "input.border"               : color("borderColor-default"),
+      "input.foreground"           : color("fgColor-default"),
+      "input.placeholderForeground": color("control-fgColor-placeholder"),
 
-      "badge.foreground": color.fg.onEmphasis,
-      "badge.background": color.accent.emphasis,
+      "badge.foreground": color("fgColor-onEmphasis"),
+      "badge.background": color("bgColor-accent-emphasis"),
 
-      "progressBar.background": color.accent.emphasis,
+      "progressBar.background": color("bgColor-accent-emphasis"),
 
-      "titleBar.activeForeground"  : color.fg.muted,
-      "titleBar.activeBackground"  : color.canvas.default,
-      "titleBar.inactiveForeground": color.fg.muted,
-      "titleBar.inactiveBackground": color.canvas.inset,
-      "titleBar.border"            : color.border.default,
+      "titleBar.activeForeground"  : color("fgColor-muted"),
+      "titleBar.activeBackground"  : color("bgColor-default"),
+      "titleBar.inactiveForeground": color("fgColor-muted"),
+      "titleBar.inactiveBackground": color("bgColor-inset"),
+      "titleBar.border"            : color("borderColor-default"),
 
-      "activityBar.foreground"        : color.fg.default,
-      "activityBar.inactiveForeground": color.fg.muted,
-      "activityBar.background"        : color.canvas.default,
-      "activityBarBadge.foreground"   : color.fg.onEmphasis,
-      "activityBarBadge.background"   : color.accent.emphasis,
-      "activityBar.activeBorder"      : color.primer.border.active,
-      "activityBar.border"            : color.border.default,
+      "activityBar.foreground"        : color("fgColor-default"),
+      "activityBar.inactiveForeground": color("fgColor-muted"),
+      "activityBar.background"        : color("bgColor-default"),
+      "activityBarBadge.foreground"   : color("fgColor-onEmphasis"),
+      "activityBarBadge.background"   : color("bgColor-accent-emphasis"),
+      "activityBar.activeBorder"      : color("underlineNav-borderColor-active"),
+      "activityBar.border"            : color("borderColor-default"),
 
-      "sideBar.foreground"             : color.fg.default,
-      "sideBar.background"             : color.canvas.inset,
-      "sideBar.border"                 : color.border.default,
-      "sideBarTitle.foreground"        : color.fg.default,
-      "sideBarSectionHeader.foreground": color.fg.default,
-      "sideBarSectionHeader.background": color.canvas.inset,
-      "sideBarSectionHeader.border"    : color.border.default,
+      "sideBar.foreground"             : color("fgColor-default"),
+      "sideBar.background"             : color("bgColor-inset"),
+      "sideBar.border"                 : color("borderColor-default"),
+      "sideBarTitle.foreground"        : color("fgColor-default"),
+      "sideBarSectionHeader.foreground": color("fgColor-default"),
+      "sideBarSectionHeader.background": color("bgColor-inset"),
+      "sideBarSectionHeader.border"    : color("borderColor-default"),
 
-      "list.hoverForeground"            : color.fg.default,
-      "list.inactiveSelectionForeground": color.fg.default,
-      "list.activeSelectionForeground"  : color.fg.default,
-      "list.hoverBackground"            : color.neutral.subtle,
-      "list.inactiveSelectionBackground": color.neutral.muted,
-      "list.activeSelectionBackground"  : color.neutral.muted,
-      "list.focusForeground"            : color.fg.default,
-      "list.focusBackground"            : color.accent.subtle,
-      "list.inactiveFocusBackground"    : color.accent.subtle,
-      "list.highlightForeground"        : color.accent.fg,
+      "list.hoverForeground"            : color("fgColor-default"),
+      "list.inactiveSelectionForeground": color("fgColor-default"),
+      "list.activeSelectionForeground"  : color("fgColor-default"),
+      "list.hoverBackground"            : color("control-transparent-bgColor-hover"),
+      "list.inactiveSelectionBackground": color("control-transparent-bgColor-active"),
+      "list.activeSelectionBackground"  : color("control-transparent-bgColor-active"),
+      "list.focusForeground"            : color("fgColor-default"),
+      "list.focusBackground"            : color("bgColor-accent-muted"),
+      "list.inactiveFocusBackground"    : color("bgColor-accent-muted"),
+      "list.highlightForeground"        : accentForeground,
 
-      "tree.indentGuidesStroke": color.border.muted,
+      "tree.indentGuidesStroke": color("borderColor-muted"),
 
-      "notificationCenterHeader.foreground": color.fg.muted,
-      "notificationCenterHeader.background": color.canvas.subtle,
-      "notifications.foreground"           : color.fg.default,
-      "notifications.background"           : color.canvas.overlay,
-      "notifications.border"               : color.border.default,
-      "notificationsErrorIcon.foreground"  : color.danger.fg,
-      "notificationsWarningIcon.foreground": color.attention.fg,
-      "notificationsInfoIcon.foreground"   : color.accent.fg,
+      "notificationCenterHeader.foreground": color("fgColor-muted"),
+      "notificationCenterHeader.background": color("bgColor-muted"),
+      "notifications.foreground"           : color("fgColor-default"),
+      "notifications.background"           : color("overlay-bgColor"),
+      "notifications.border"               : color("borderColor-default"),
+      "notificationsErrorIcon.foreground"  : color("fgColor-danger"),
+      "notificationsWarningIcon.foreground": color("fgColor-attention"),
+      "notificationsInfoIcon.foreground"   : accentForeground,
 
-      "pickerGroup.border"    : color.border.default,
-      "pickerGroup.foreground": color.fg.muted,
-      "quickInput.background" : color.canvas.overlay,
-      "quickInput.foreground" : color.fg.default,
+      "pickerGroup.border"    : color("borderColor-default"),
+      "pickerGroup.foreground": color("fgColor-muted"),
+      "quickInput.background" : color("overlay-bgColor"),
+      "quickInput.foreground" : color("fgColor-default"),
 
-      "statusBar.foreground"             : color.fg.muted,
-      "statusBar.background"             : color.canvas.default,
-      "statusBar.border"                 : color.border.default,
-      "statusBar.focusBorder"            : alpha(color.accent.emphasis, 0.5),
-      "statusBar.noFolderBackground"     : color.canvas.default,
-      "statusBar.debuggingForeground"    : color.fg.onEmphasis,
-      "statusBar.debuggingBackground"    : color.danger.emphasis,
-      "statusBarItem.prominentBackground": color.neutral.muted,
-      "statusBarItem.remoteForeground"   : color.fg.default,
-      "statusBarItem.remoteBackground"   : lightDark(color.scale.gray[1], color.scale.gray[6]),
-      "statusBarItem.hoverBackground"    : alpha(color.fg.default, 0.08),
-      "statusBarItem.activeBackground"   : alpha(color.fg.default, 0.12),
-      "statusBarItem.focusBorder"        : color.accent.emphasis,
+      "statusBar.foreground"             : color("fgColor-muted"),
+      "statusBar.background"             : color("bgColor-default"),
+      "statusBar.border"                 : color("borderColor-default"),
+      "statusBar.focusBorder"            : color("focus-outline-color"),
+      "statusBar.noFolderBackground"     : color("bgColor-default"),
+      "statusBar.debuggingForeground"    : color("fgColor-onEmphasis"),
+      "statusBar.debuggingBackground"    : color("bgColor-danger-emphasis"),
+      "statusBarItem.prominentBackground": color("control-transparent-bgColor-active"),
+      "statusBarItem.remoteForeground"   : color("fgColor-default"),
+      "statusBarItem.remoteBackground"   : lightDark(scale.gray[1], scale.gray[6]),
+      "statusBarItem.hoverBackground"    : alpha(color("fgColor-default"), 0.08),
+      "statusBarItem.activeBackground"   : alpha(color("fgColor-default"), 0.12),
+      "statusBarItem.focusBorder"        : color("focus-outline-color"),
 
-      "editorGroupHeader.tabsBackground": color.canvas.inset,
-      "editorGroupHeader.tabsBorder"    : color.border.default,
-      "editorGroup.border"              : color.border.default,
+      "editorGroupHeader.tabsBackground": color("bgColor-inset"),
+      "editorGroupHeader.tabsBorder"    : color("borderColor-default"),
+      "editorGroup.border"              : color("borderColor-default"),
 
-      "tab.activeForeground"        : color.fg.default,
-      "tab.inactiveForeground"      : color.fg.muted,
-      "tab.inactiveBackground"      : color.canvas.inset,
-      "tab.activeBackground"        : color.canvas.default,
-      "tab.hoverBackground"         : color.canvas.default,
-      "tab.unfocusedHoverBackground": color.neutral.subtle,
-      "tab.border"                  : color.border.default,
-      "tab.unfocusedActiveBorderTop": color.border.default,
-      "tab.activeBorder"            : color.canvas.default,
-      "tab.unfocusedActiveBorder"   : color.canvas.default,
-      "tab.activeBorderTop"         : color.primer.border.active,
+      "tab.activeForeground"        : color("fgColor-default"),
+      "tab.inactiveForeground"      : color("fgColor-muted"),
+      "tab.inactiveBackground"      : color("bgColor-inset"),
+      "tab.activeBackground"        : color("bgColor-default"),
+      "tab.hoverBackground"         : color("bgColor-default"),
+      "tab.unfocusedHoverBackground": color("control-transparent-bgColor-hover"),
+      "tab.border"                  : color("borderColor-default"),
+      "tab.unfocusedActiveBorderTop": color("borderColor-default"),
+      "tab.activeBorder"            : color("bgColor-default"),
+      "tab.unfocusedActiveBorder"   : color("bgColor-default"),
+      "tab.activeBorderTop"         : color("underlineNav-borderColor-active"),
 
-      "breadcrumb.foreground"               : color.fg.muted,
-      "breadcrumb.focusForeground"          : color.fg.default,
-      "breadcrumb.activeSelectionForeground": color.fg.muted,
-      "breadcrumbPicker.background"         : color.canvas.overlay,
+      "breadcrumb.foreground"               : color("fgColor-muted"),
+      "breadcrumb.focusForeground"          : color("fgColor-default"),
+      "breadcrumb.activeSelectionForeground": color("fgColor-muted"),
+      "breadcrumbPicker.background"         : color("overlay-bgColor"),
 
-      "editor.foreground"                 : color.fg.default,
-      "editor.background"                 : color.canvas.default,
-      "editorWidget.background"           : color.canvas.overlay,
-      "editor.foldBackground"             : alpha(color.neutral.emphasis, 0.1),
-      "editor.lineHighlightBackground"    : color.codemirror.activelineBg,
-      "editor.lineHighlightBorder"        : onlyDarkHighContrast(color.accent.fg),
-      "editorLineNumber.foreground"       : lightDark(scale.gray[4], scale.gray[4]),
-      "editorLineNumber.activeForeground" : color.fg.default,
-      "editorIndentGuide.background"      : alpha(color.fg.default, 0.12),
-      "editorIndentGuide.activeBackground": alpha(color.fg.default, 0.24),
+      "editor.foreground"                 : color("fgColor-default"),
+      "editor.background"                 : color("bgColor-default"),
+      "editorWidget.background"           : color("overlay-bgColor"),
+      "editor.foldBackground"             : alpha(color("bgColor-neutral-emphasis"), 0.1),
+      "editor.lineHighlightBackground"    : color("codeMirror-activeline-bgColor"),
+      "editor.lineHighlightBorder"        : onlyDarkHighContrast(accentForeground),
+      "editorLineNumber.foreground"       : color("codeMirror-lineNumber-fgColor"),
+      "editorLineNumber.activeForeground" : color("fgColor-default"),
+      "editorIndentGuide.background"      : alpha(color("fgColor-default"), 0.12),
+      "editorIndentGuide.activeBackground": alpha(color("fgColor-default"), 0.24),
       "editorWhitespace.foreground"       : lightDark( scale.gray[3], scale.gray[5]),
-      "editorCursor.foreground"           : color.accent.fg,
+      "editorCursor.foreground"           : accentForeground,
 
-      "editor.findMatchBackground"            : color.attention.emphasis,
+      "editor.findMatchBackground"            : color("bgColor-attention-emphasis"),
       "editor.findMatchHighlightBackground"   : alpha(scale.yellow[1], 0.5),
-      "editor.linkedEditingBackground"        : alpha(color.accent.fg, 0.07),
-      "editor.inactiveSelectionBackground"    : alpha(color.accent.fg, 0.07),
-      "editor.selectionBackground"            : alpha(color.accent.fg, 0.2),
+      "editor.linkedEditingBackground"        : alpha(accentForeground, 0.07),
+      "editor.inactiveSelectionBackground"    : alpha(accentForeground, 0.07),
+      "editor.selectionBackground"            : alpha(accentForeground, 0.2),
       "editor.selectionHighlightBackground"   : alpha(scale.green[3], 0.25),
-      "editor.wordHighlightBackground"        : alpha(color.neutral.subtle, 0.5),
-      "editor.wordHighlightBorder"            : alpha(color.neutral.muted, 0.6),
-      "editor.wordHighlightStrongBackground"  : alpha(color.neutral.muted, 0.3),
-      "editor.wordHighlightStrongBorder"      : alpha(color.neutral.muted, 0.6),
+      "editor.wordHighlightBackground"        : alpha(color("control-transparent-bgColor-hover"), 0.5),
+      "editor.wordHighlightBorder"            : alpha(color("control-transparent-bgColor-active"), 0.6),
+      "editor.wordHighlightStrongBackground"  : alpha(color("control-transparent-bgColor-active"), 0.3),
+      "editor.wordHighlightStrongBorder"      : alpha(color("control-transparent-bgColor-active"), 0.6),
       "editorBracketMatch.background"         : alpha(scale.green[3], 0.25),
       "editorBracketMatch.border"             : alpha(scale.green[3], 0.6),
       // text selection for High Contrast themes
-      "editor.selectionForeground"            : onlyHighContrast(color.fg.onEmphasis),
-      "editor.selectionBackground"            : onlyHighContrast(color.neutral.emphasisPlus),
-      "editor.inactiveSelectionBackground"    : onlyHighContrast(color.neutral.emphasis),
+      "editor.selectionForeground"            : onlyHighContrast(color("fgColor-onEmphasis")),
+      "editor.selectionBackground"            : onlyHighContrast(color("bgColor-emphasis")),
+      "editor.inactiveSelectionBackground"    : onlyHighContrast(color("bgColor-neutral-emphasis")),
 
       "editorInlayHint.background": alpha(scale.gray[3], 0.2),
-      "editorInlayHint.foreground": color.fg.muted,
+      "editorInlayHint.foreground": color("fgColor-muted"),
       "editorInlayHint.typeBackground": alpha(scale.gray[3], 0.2),
-      "editorInlayHint.typeForeground": color.fg.muted,
+      "editorInlayHint.typeForeground": color("fgColor-muted"),
       "editorInlayHint.paramBackground": alpha(scale.gray[3], 0.2),
-      "editorInlayHint.paramForeground": color.fg.muted,
+      "editorInlayHint.paramForeground": color("fgColor-muted"),
 
-      "editorGutter.modifiedBackground": color.attention.muted,
-      "editorGutter.addedBackground"   : color.success.muted,
-      "editorGutter.deletedBackground" : color.danger.muted,
+      "editorGutter.modifiedBackground": color("borderColor-attention-muted"),
+      "editorGutter.addedBackground"   : color("borderColor-success-muted"),
+      "editorGutter.deletedBackground" : color("borderColor-danger-muted"),
 
       "diffEditor.insertedLineBackground": lightDark(alpha(scale.green[1], 0.3), alpha(scale.green[5], 0.15)),
       "diffEditor.insertedTextBackground": lightDark(alpha(scale.green[2], 0.5), alpha(scale.green[3], 0.3)),
@@ -224,14 +225,14 @@ function getTheme({ theme, name }) {
       "minimapSlider.hoverBackground"     : lightDark(alpha(scale.gray[4], 0.24), alpha(scale.gray[3], 0.24)),
       "minimapSlider.activeBackground"    : lightDark(alpha(scale.gray[4], 0.28), alpha(scale.gray[3], 0.28)),
 
-      "panel.background"               : color.canvas.inset,
-      "panel.border"                   : color.border.default,
-      "panelTitle.activeBorder"        : color.primer.border.active,
-      "panelTitle.activeForeground"    : color.fg.default,
-      "panelTitle.inactiveForeground"  : color.fg.muted,
-      "panelInput.border"              : color.border.default,
+      "panel.background"               : color("bgColor-inset"),
+      "panel.border"                   : color("borderColor-default"),
+      "panelTitle.activeBorder"        : color("underlineNav-borderColor-active"),
+      "panelTitle.activeForeground"    : color("fgColor-default"),
+      "panelTitle.inactiveForeground"  : color("fgColor-muted"),
+      "panelInput.border"              : color("borderColor-default"),
 
-      "debugIcon.breakpointForeground": color.danger.fg,
+      "debugIcon.breakpointForeground": color("fgColor-danger"),
 
       "debugConsole.infoForeground": lightDark( scale.gray[6], scale.gray[3]),
       "debugConsole.warningForeground": lightDark( scale.yellow[6], scale.yellow[3]),
@@ -278,25 +279,25 @@ function getTheme({ theme, name }) {
       "symbolIcon.typeParameterForeground": lightDark( scale.blue[8], scale.blue[2]),
       "symbolIcon.unitForeground": lightDark( scale.blue[6], scale.blue[3]),
       "symbolIcon.variableForeground": lightDark( scale.orange[6], scale.orange[3]),
-      "symbolIcon.constantForeground": lightDark( scale.green[6], scale.green),
+      "symbolIcon.constantForeground": lightDark( scale.green[6], scale.green[2]),
 
-      "terminal.foreground": color.fg.default,
-      'terminal.ansiBlack': color.ansi.black,
-      'terminal.ansiRed': color.ansi.red,
-      'terminal.ansiGreen': color.ansi.green,
-      'terminal.ansiYellow': color.ansi.yellow,
-      'terminal.ansiBlue': color.ansi.blue,
-      'terminal.ansiMagenta': color.ansi.magenta,
-      'terminal.ansiCyan': color.ansi.cyan,
-      'terminal.ansiWhite': color.ansi.white,
-      'terminal.ansiBrightBlack': color.ansi.blackBright,
-      'terminal.ansiBrightRed': color.ansi.redBright,
-      'terminal.ansiBrightGreen': color.ansi.greenBright,
-      'terminal.ansiBrightYellow': color.ansi.yellowBright,
-      'terminal.ansiBrightBlue': color.ansi.blueBright,
-      'terminal.ansiBrightMagenta': color.ansi.magentaBright,
-      'terminal.ansiBrightCyan': color.ansi.cyanBright,
-      'terminal.ansiBrightWhite': color.ansi.whiteBright,
+      "terminal.foreground": color("fgColor-default"),
+      'terminal.ansiBlack': color("ansi-black"),
+      'terminal.ansiRed': color("ansi-red"),
+      'terminal.ansiGreen': color("ansi-green"),
+      'terminal.ansiYellow': color("ansi-yellow"),
+      'terminal.ansiBlue': color("ansi-blue"),
+      'terminal.ansiMagenta': color("ansi-magenta"),
+      'terminal.ansiCyan': color("ansi-cyan"),
+      'terminal.ansiWhite': color("ansi-white"),
+      'terminal.ansiBrightBlack': color("ansi-blackBright"),
+      'terminal.ansiBrightRed': color("ansi-redBright"),
+      'terminal.ansiBrightGreen': color("ansi-greenBright"),
+      'terminal.ansiBrightYellow': color("ansi-yellowBright"),
+      'terminal.ansiBrightBlue': color("ansi-blueBright"),
+      'terminal.ansiBrightMagenta': color("ansi-magentaBright"),
+      'terminal.ansiBrightCyan': color("ansi-cyanBright"),
+      'terminal.ansiBrightWhite': color("ansi-whiteBright"),
 
       "editorBracketHighlight.foreground1": lightDark(scale.blue[5], scale.blue[2]),
       "editorBracketHighlight.foreground2": lightDark(scale.green[5], scale.green[2]),
@@ -304,36 +305,36 @@ function getTheme({ theme, name }) {
       "editorBracketHighlight.foreground4": lightDark(scale.red[5], scale.red[2]),
       "editorBracketHighlight.foreground5": lightDark(scale.pink[5], scale.pink[2]),
       "editorBracketHighlight.foreground6": lightDark(scale.purple[5], scale.purple[2]),
-      "editorBracketHighlight.unexpectedBracket.foreground": color.fg.muted, // gray
+      "editorBracketHighlight.unexpectedBracket.foreground": color("fgColor-muted"), // gray
 
-      "gitDecoration.addedResourceForeground"      : color.success.fg,
-      "gitDecoration.modifiedResourceForeground"   : color.attention.fg,
-      "gitDecoration.deletedResourceForeground"    : color.danger.fg,
-      "gitDecoration.untrackedResourceForeground"  : color.success.fg,
-      "gitDecoration.ignoredResourceForeground"    : color.fg.subtle,
-      "gitDecoration.conflictingResourceForeground": color.severe.fg,
-      "gitDecoration.submoduleResourceForeground"  : color.fg.muted,
+      "gitDecoration.addedResourceForeground"      : color("fgColor-success"),
+      "gitDecoration.modifiedResourceForeground"   : color("fgColor-attention"),
+      "gitDecoration.deletedResourceForeground"    : color("fgColor-danger"),
+      "gitDecoration.untrackedResourceForeground"  : color("fgColor-success"),
+      "gitDecoration.ignoredResourceForeground"    : color("fgColor-disabled"),
+      "gitDecoration.conflictingResourceForeground": color("fgColor-severe"),
+      "gitDecoration.submoduleResourceForeground"  : color("fgColor-muted"),
 
-      "debugToolBar.background"                    : color.canvas.overlay,
-      "editor.stackFrameHighlightBackground"       : color.attention.muted,
-      "editor.focusedStackFrameHighlightBackground": color.success.muted,
+      "debugToolBar.background"                    : color("overlay-bgColor"),
+      "editor.stackFrameHighlightBackground"       : color("borderColor-attention-muted"),
+      "editor.focusedStackFrameHighlightBackground": color("borderColor-success-muted"),
 
-      "peekViewEditor.matchHighlightBackground": onlyDark(color.attention.muted),
-      "peekViewResult.matchHighlightBackground": onlyDark(color.attention.muted),
-      "peekViewEditor.background"              : onlyDark(color.neutral.subtle),
+      "peekViewEditor.matchHighlightBackground": onlyDark(color("borderColor-attention-muted")),
+      "peekViewResult.matchHighlightBackground": onlyDark(color("borderColor-attention-muted")),
+      "peekViewEditor.background"              : onlyDark(color("control-transparent-bgColor-hover")),
       "peekViewResult.background"              : onlyDark(scale.gray[9]),
 
-      "settings.headerForeground"        : color.fg.default,
-      "settings.modifiedItemIndicator"   : color.attention.muted,
-      "welcomePage.buttonBackground"     : color.btn.bg,
-      "welcomePage.buttonHoverBackground": color.btn.hoverBg,
+      "settings.headerForeground"        : color("fgColor-default"),
+      "settings.modifiedItemIndicator"   : color("borderColor-attention-muted"),
+      "welcomePage.buttonBackground"     : color("button-default-bgColor-rest"),
+      "welcomePage.buttonHoverBackground": color("button-default-bgColor-hover"),
     },
     semanticHighlighting: true,
     tokenColors: [
       {
         scope: ["comment", "punctuation.definition.comment", "string.comment"],
         settings: {
-          foreground: lightDark(scale.gray[5], scale.gray[3])
+          foreground: color("prettylights-syntax-comment")
         },
       },
       {
@@ -342,7 +343,7 @@ function getTheme({ theme, name }) {
           "constant.character"
         ],
         settings: {
-          foreground: lightDark(scale.red[5], scale.red[3])
+          foreground: color("prettylights-syntax-keyword")
         },
       },
       {
@@ -356,7 +357,7 @@ function getTheme({ theme, name }) {
           "entity.name.tag.wildcard",
         ],
         settings: {
-          foreground: lightDark(scale.blue[6], scale.blue[2])
+          foreground: color("prettylights-syntax-constant")
         },
       },
       {
@@ -365,7 +366,7 @@ function getTheme({ theme, name }) {
           "meta.definition.variable"
         ],
         settings: {
-          foreground: lightDark(scale.orange[6], scale.orange[2])
+          foreground: color("prettylights-syntax-variable")
         },
       },
       {
@@ -382,7 +383,7 @@ function getTheme({ theme, name }) {
           "support.constant.color",
         ],
         settings: {
-          foreground: color.fg.default,
+          foreground: color("fgColor-default"),
         },
       },
       {
@@ -391,7 +392,7 @@ function getTheme({ theme, name }) {
           "support.function",
         ],
         "settings": {
-          foreground: lightDark(scale.purple[5], scale.purple[2])
+          foreground: color("prettylights-syntax-entity")
         }
       },
       {
@@ -400,19 +401,19 @@ function getTheme({ theme, name }) {
           "support.class.component"
         ],
         settings: {
-          foreground: lightDark(scale.green[6], scale.green[1])
+          foreground: color("prettylights-syntax-entityTag")
         },
       },
       {
         scope: "keyword",
         settings: {
-          foreground: lightDark(scale.red[5], scale.red[3])
+          foreground: color("prettylights-syntax-keyword")
         },
       },
       {
         scope: ["storage", "storage.type"],
         settings: {
-          foreground: lightDark(scale.red[5], scale.red[3])
+          foreground: color("prettylights-syntax-keyword")
         },
       },
       {
@@ -422,7 +423,7 @@ function getTheme({ theme, name }) {
           "storage.type.java",
         ],
         settings: {
-          foreground: color.fg.default,
+          foreground: color("fgColor-default"),
         },
       },
       {
@@ -431,31 +432,31 @@ function getTheme({ theme, name }) {
           "string punctuation.section.embedded source",
         ],
         settings: {
-          foreground: lightDark(scale.blue[8], scale.blue[1])
+          foreground: color("prettylights-syntax-string")
         },
       },
       {
         scope: "support",
         settings: {
-          foreground: lightDark(scale.blue[6], scale.blue[2])
+          foreground: color("prettylights-syntax-constant")
         },
       },
       {
         scope: "meta.property-name",
         settings: {
-          foreground: lightDark(scale.blue[6], scale.blue[2])
+          foreground: color("prettylights-syntax-constant")
         },
       },
       {
         scope: "variable",
         settings: {
-          foreground: lightDark(scale.orange[6], scale.orange[2])
+          foreground: color("prettylights-syntax-variable")
         },
       },
       {
         scope: "variable.other",
         settings: {
-          foreground: color.fg.default,
+          foreground: color("fgColor-default"),
         },
       },
       {
@@ -528,7 +529,7 @@ function getTheme({ theme, name }) {
         scope: "string.regexp constant.character.escape",
         settings: {
           fontStyle: "bold",
-          foreground: lightDark(scale.green[6], scale.green[1])
+          foreground: color("prettylights-syntax-stringRegexp")
         },
       },
       {
@@ -578,14 +579,14 @@ function getTheme({ theme, name }) {
         scope: "markup.italic",
         settings: {
           fontStyle: "italic",
-          foreground: color.fg.default,
+          foreground: color("fgColor-default"),
         },
       },
       {
         scope: "markup.bold",
         settings: {
           fontStyle: "bold",
-          foreground: color.fg.default,
+          foreground: color("fgColor-default"),
         },
       },
       {
@@ -651,7 +652,7 @@ function getTheme({ theme, name }) {
       {
         scope: "meta.diff.range",
         settings: {
-          foreground: lightDark(scale.purple[5], scale.purple[2]),
+          foreground: color("prettylights-syntax-metaDiffRange"),
           fontStyle: "bold",
         },
       },
@@ -684,7 +685,7 @@ function getTheme({ theme, name }) {
           "brackethighlighter.quote",
         ],
         settings: {
-          foreground: lightDark(scale.gray[6], scale.gray[3])
+          foreground: color("prettylights-syntax-bracketHighlighterAngle")
         },
       },
       {
@@ -708,7 +709,7 @@ function getTheme({ theme, name }) {
       {
         scope: ["log.info"],
         settings: {
-          foreground: color.fg.default,
+          foreground: color("fgColor-default"),
         },
       },
       {
@@ -726,25 +727,5 @@ function getTheme({ theme, name }) {
     ],
   };
 }
-
-// Convert to hex
-// VS Code doesn't support other formats like hsl, rgba etc.
-
-function changeColorToHexAlphas(obj) {
-  if (typeof obj === 'object') {
-    for (var keys in obj) {
-      if (typeof obj[keys] === 'object') {
-        changeColorToHexAlphas(obj[keys])
-      } else {
-        let keyValue = obj[keys]
-        if(chroma.valid(keyValue)){
-          obj[keys] = chroma(keyValue).hex();
-        }
-      }
-    }
-  }
-  return obj;
-}
-
 
 module.exports = getTheme;
