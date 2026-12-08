@@ -33,12 +33,13 @@ To override this (or any other) theme in your personal config file, please follo
 5. Make changes to the [`/src/theme.js`](https://github.com/primer/github-vscode-theme/blob/master/src/theme.js) file.
     - **UI**: For all changes to the "outer UI", like (status bar, file navigation etc.), take a look at the [Theme Color](https://code.visualstudio.com/api/references/theme-color) reference.
     - **Syntax**: For changes to the "code highlighting", examine the syntax scopes by invoking the [`Developer: Inspect Editor Tokens and Scopes`](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide#scope-inspector) command from the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac) in the Extension Development Host window.
-6. Run `npm run build` to update the theme. You can also run `npm start` instead to automatically rebuild the theme while making changes and no reloading should be necessary.
+6. Run `npm run build` to update the theme and `npm test` to check the generated colors and key contrast combinations. You can also run `npm start` instead to automatically rebuild the theme while making changes and no reloading should be necessary.
 7. Once you're happy, commit your changes and open a PR.
 
 Note:
 
 - If possible use colors from [Primer's color system](https://primer.style/primitives/colors).
+- The modern themes use Primer Primitives' semantic tokens and color scales; the classic themes use a fixed legacy palette.
 
 ## Publish (internal)
 
