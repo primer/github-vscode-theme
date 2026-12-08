@@ -1,5 +1,5 @@
 ---
-"github-vscode-theme": patch
+"github-vscode-theme": minor
 ---
 
-Refresh modern theme colors and syntax highlighting using the latest Primer Primitives.
+Refresh theme colors and syntax highlighting using the latest Primer Primitives (`11.10.1`).
