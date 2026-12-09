@@ -1,5 +1,8 @@
 .DS_Store
 node_modules/
-/themes/
+/themes/*
+# Classic themes are no longer generated and are committed as-is
+!/themes/light.json
+!/themes/dark.json
 build
 *.vsix

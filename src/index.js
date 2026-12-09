@@ -1,7 +1,6 @@
 const fs = require("fs").promises;
 const path = require("path");
 const getTheme = require("./theme");
-const getClassicTheme = require("./classic/theme");
 
 const themes = [
   { file: "light-default", theme: "light", name: "GitHub Light Default" },
@@ -11,21 +10,15 @@ const themes = [
   { file: "dark-high-contrast", theme: "dark_high_contrast", name: "GitHub Dark High Contrast" },
   { file: "dark-colorblind", theme: "dark_colorblind", name: "GitHub Dark Colorblind" },
   { file: "dark-dimmed", theme: "dark_dimmed", name: "GitHub Dark Dimmed" },
-  { file: "light", classic: "light", name: "GitHub Light" },
-  { file: "dark", classic: "dark", name: "GitHub Dark" },
 ];
 
 const outputDir = path.join(__dirname, "..", "themes");
 
-function buildTheme({ theme, classic, name }) {
-  return classic ? getClassicTheme({ style: classic, name }) : getTheme({ theme, name });
-}
-
 async function build() {
   await fs.mkdir(outputDir, { recursive: true });
   await Promise.all(
-    themes.map((entry) =>
-      fs.writeFile(path.join(outputDir, `${entry.file}.json`), JSON.stringify(buildTheme(entry), null, 2))
+    themes.map(({ file, theme, name }) =>
+      fs.writeFile(path.join(outputDir, `${file}.json`), JSON.stringify(getTheme({ theme, name }), null, 2))
     )
   );
 }

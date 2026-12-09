@@ -39,7 +39,7 @@ To override this (or any other) theme in your personal config file, please follo
 Note:
 
 - If possible use colors from [Primer's color system](https://primer.style/primitives/colors).
-- The themes use [Primer Primitives](https://github.com/primer/primitives)' semantic tokens and color scales; the classic themes use a fixed legacy palette.
+- The themes use [Primer Primitives](https://github.com/primer/primitives)' semantic tokens and color scales; the classic `GitHub Light` and `GitHub Dark` themes are no longer maintained and are committed as static files in [`/themes`](./themes).
 
 ## Publish (internal)
 
