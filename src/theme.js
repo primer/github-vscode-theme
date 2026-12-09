@@ -1,7 +1,7 @@
 const chroma = require("chroma-js");
 const { getColors } = require("./colors");
-const getUIColors = require("./ui");
-const getSyntaxColors = require("./syntax");
+const getUIColors = require("./theme-ui");
+const getSyntaxColors = require("./theme-syntax");
 
 // Choosing colors from primer/primitives
 // There are multiple ways to define what color is used:
