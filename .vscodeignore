@@ -8,3 +8,4 @@ package-lock.json
 src/**
 test/**
 build/**
+.nvmrc

@@ -10,7 +10,7 @@
       },
       "problemMatcher": [],
       "label": "npm: start",
-      "detail": "nodemon --watch src src/index.js"
+      "detail": "node --watch src/index.js"
     },
     {
       "type": "npm",
