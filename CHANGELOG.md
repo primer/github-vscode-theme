@@ -1,5 +1,23 @@
 # github-vscode-theme
 
+## 6.6.0
+
+### Minor Changes
+
+- [#453](https://github.com/primer/github-vscode-theme/pull/453) [`3f0b0bf`](https://github.com/primer/github-vscode-theme/commit/3f0b0bfc9bd5cf28e011a84373bb861ec0e0c3d4) Thanks [@simurai](https://github.com/simurai)! - Refresh theme colors and syntax highlighting using the latest Primer Primitives (`11.10.1`).
+
+### Patch Changes
+
+- [#454](https://github.com/primer/github-vscode-theme/pull/454) [`d0bff86`](https://github.com/primer/github-vscode-theme/commit/d0bff86550118d1830d6acbdceee5811bc5414d6) Thanks [@simurai](https://github.com/simurai)! - [Internal] Split theme into UI and Syntax files
+
+- [#464](https://github.com/primer/github-vscode-theme/pull/464) [`35ec379`](https://github.com/primer/github-vscode-theme/commit/35ec3796fe161f762bd761fe8ce18e4f819f937a) Thanks [@simurai](https://github.com/simurai)! - [Internal] Simplify the build script, drop the `color` and `nodemon` dependencies, update dev dependencies, and pin the Node version
+
+- [#465](https://github.com/primer/github-vscode-theme/pull/465) [`251e0ba`](https://github.com/primer/github-vscode-theme/commit/251e0baa4415990b87e837768d884b10da424358) Thanks [@simurai](https://github.com/simurai)! - [Internal] Ship the classic `GitHub Light` and `GitHub Dark` themes as static JSON files instead of generating them
+
+- [#455](https://github.com/primer/github-vscode-theme/pull/455) [`65416a5`](https://github.com/primer/github-vscode-theme/commit/65416a50fdb07e7c174908ec7f0acfb936324831) Thanks [@simurai](https://github.com/simurai)! - [Internal] Add CI and Dependabot, exclude source files from the extension package, and require VS Code 1.66 or later
+
+- [#364](https://github.com/primer/github-vscode-theme/pull/364) [`b2cd9f6`](https://github.com/primer/github-vscode-theme/commit/b2cd9f6d9539b1aafacdc2a6ba7317c1b9e941a3) Thanks [@DeepakKumarKhatri](https://github.com/DeepakKumarKhatri)! - Refactor getColors function to use require directly on JSON files
+
 ## 6.5.0
 
 ### Minor Changes
