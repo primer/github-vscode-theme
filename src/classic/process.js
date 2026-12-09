@@ -1,4 +1,4 @@
-const Color = require("color");
+const chroma = require("chroma-js");
 
 /*
  * Generate color variant by inverting
@@ -6,12 +6,8 @@ const Color = require("color");
  */
 function getVariant(hex, style) {
   if (style === "dark") {
-    const c = Color(hex);
-    return c
-      .hsl()
-      .lightness(100 - c.lightness())
-      .hex()
-      .toLowerCase();
+    const c = chroma(hex);
+    return c.set("hsl.l", 1 - c.get("hsl.l")).hex();
   } else {
     return hex;
   }
