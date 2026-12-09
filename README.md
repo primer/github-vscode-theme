@@ -15,7 +15,7 @@
     - [GitHub Dark Colorblind](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Dark%20Colorblind%20(Beta))
     - [GitHub Dark Dimmed](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Dark%20Dimmed)
 
-Additionally, there are also two older themes. **Note**: They might not get updated frequently and are kept for legacy reasons:
+Additionally, there are also two older themes. **Note**: They are not being updated anymore and are kept only for legacy reasons:
 
 - [GitHub Light](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Light) (legacy)
 - [GitHub Dark](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Dark) (legacy)
