@@ -15,7 +15,7 @@
     - [GitHub Dark Colorblind](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Dark%20Colorblind%20(Beta))
     - [GitHub Dark Dimmed](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Dark%20Dimmed)
 
-Additionally, there are also two older themes. **Note**: They might not get updated frequently and are kept for legacy reasons:
+Additionally, there are also two older themes. **Note**: They are not being updated anymore and are kept only for legacy reasons:
 
 - [GitHub Light](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Light) (legacy)
 - [GitHub Dark](https://vscode.dev/editor/theme/github.github-vscode-theme/GitHub%20Dark) (legacy)
@@ -39,7 +39,7 @@ To override this (or any other) theme in your personal config file, please follo
 Note:
 
 - If possible use colors from [Primer's color system](https://primer.style/primitives/colors).
-- The themes use [Primer Primitives](https://github.com/primer/primitives)' semantic tokens and color scales; the classic themes use a fixed legacy palette.
+- The themes use [Primer Primitives](https://github.com/primer/primitives)' semantic tokens and color scales; the classic `GitHub Light` and `GitHub Dark` themes are no longer maintained and are committed as static files in [`/themes`](./themes).
 
 ## Publish (internal)
 
