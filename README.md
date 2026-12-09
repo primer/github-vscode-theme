@@ -30,7 +30,7 @@ To override this (or any other) theme in your personal config file, please follo
 2. Run `npm install` to install the dependencies.
 3. Press `F5` to open a new window with your extension loaded
 4. Open `Code > Preferences > Color Theme` [`⌘k ⌘t`] and pick the "GitHub ..." theme you want to test. Note: It seems this has to be done 2x because the first time it switches back to the default light theme. This might be a bug?
-5. Make changes to the [`/src/theme.js`](https://github.com/primer/github-vscode-theme/blob/master/src/theme.js) file.
+5. Make changes to the [`/src/theme-ui.js`](https://github.com/primer/github-vscode-theme/blob/master/src/theme-ui.js) (workbench UI colors) or [`/src/theme-syntax.js`](https://github.com/primer/github-vscode-theme/blob/master/src/theme-syntax.js) (syntax highlighting) file.
    - **UI**: For all changes to the "outer UI", like (status bar, file navigation etc.), take a look at the [Theme Color](https://code.visualstudio.com/api/references/theme-color) reference.
    - **Syntax**: For changes to the "code highlighting", examine the syntax scopes by invoking the [`Developer: Inspect Editor Tokens and Scopes`](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide#scope-inspector) command from the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac) in the Extension Development Host window.
 6. Run `npm run build` to update the theme and `npm test` to check the generated colors and key contrast combinations. You can also run `npm start` instead to automatically rebuild the theme while making changes and no reloading should be necessary.
