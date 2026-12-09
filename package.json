@@ -86,7 +86,7 @@
     "@primer/primitives": "11.10.1",
     "@vscode/vsce": "^4.1.1",
     "chroma-js": "^2.1.2",
-    "color": "^3.1.2",
+    "color": "^5.0.3",
     "nodemon": "^2.0.3"
   },
   "scripts": {
