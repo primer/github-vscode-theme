@@ -240,22 +240,41 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "symbolIcon.constantForeground": lightDark( scale.green[6], scale.green[2]),
 
     "terminal.foreground": color("fgColor-default"),
-    'terminal.ansiBlack': color("ansi-black"),
+    'terminal.ansiBlack':
+      themes({
+        dark: scale.gray[4],
+        dark_dimmed: scale.gray[4],
+        dark_high_contrast: scale.gray[3],
+      }) ?? color("ansi-black"),
+    'terminal.ansiBrightBlack':
+      themes({
+        dark: scale.gray[3],
+        dark_dimmed: scale.gray[3],
+        dark_high_contrast: scale.gray[2],
+      }) ?? color("ansi-blackBright"),
+    'terminal.ansiWhite':
+      themes({
+        dark: scale.gray[1],
+        dark_dimmed: scale.gray[2],
+        dark_high_contrast: scale.gray[1],
+      }) ?? color("ansi-white"),
+    'terminal.ansiBrightWhite': themes({
+        dark: scale.gray[0],
+        dark_dimmed: scale.gray[1],
+        dark_high_contrast: scale.gray[0],
+      }) ?? color("ansi-whiteBright"),
     'terminal.ansiRed': color("ansi-red"),
     'terminal.ansiGreen': color("ansi-green"),
     'terminal.ansiYellow': color("ansi-yellow"),
     'terminal.ansiBlue': color("ansi-blue"),
     'terminal.ansiMagenta': color("ansi-magenta"),
     'terminal.ansiCyan': color("ansi-cyan"),
-    'terminal.ansiWhite': color("ansi-white"),
-    'terminal.ansiBrightBlack': color("ansi-blackBright"),
     'terminal.ansiBrightRed': color("ansi-redBright"),
     'terminal.ansiBrightGreen': color("ansi-greenBright"),
     'terminal.ansiBrightYellow': color("ansi-yellowBright"),
     'terminal.ansiBrightBlue': color("ansi-blueBright"),
     'terminal.ansiBrightMagenta': color("ansi-magentaBright"),
     'terminal.ansiBrightCyan': color("ansi-cyanBright"),
-    'terminal.ansiBrightWhite': color("ansi-whiteBright"),
 
     "editorBracketHighlight.foreground1": lightDark(scale.blue[5], scale.blue[2]),
     "editorBracketHighlight.foreground2": lightDark(scale.green[5], scale.green[2]),
