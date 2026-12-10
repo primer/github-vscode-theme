@@ -1,5 +1,11 @@
 # github-vscode-theme
 
+## 6.6.1
+
+### Patch Changes
+
+- [#467](https://github.com/primer/github-vscode-theme/pull/467) [`15fc084`](https://github.com/primer/github-vscode-theme/commit/15fc084a414ed179a7c759737314e59c9564b3a1) Thanks [@simurai](https://github.com/simurai)! - [Hotfix] Override black/white ANSI colors for dark themes
+
 ## 6.6.0
 
 ### Minor Changes
