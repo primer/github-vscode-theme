@@ -86,6 +86,15 @@ test("modern theme colors are valid and key text and focus states remain legible
       ["badge.foreground", "badge.background", 4.5],
       ["list.activeSelectionForeground", "list.activeSelectionBackground", 4.5, "sideBar.background"],
       ["focusBorder", "editor.background", 3],
+      ["surface.foreground", "surface.background", 4.5],
+      ["modernSideBar.foreground", "modernSideBar.background", 4.5],
+      ["modernTab.activeForeground", "modernTab.activeBackground", 4.5, "modernSideBar.background"],
+      ["modernTab.hoverForeground", "modernTab.hoverBackground", 4.5, "modernSideBar.background"],
+      ["modernActivityBarItem.activeForeground", "modernActivityBarItem.activeBackground", 4.5, "modernActivityBar.background"],
+      ["modernActivityBarItem.hoverForeground", "modernActivityBarItem.hoverBackground", 4.5, "modernActivityBar.background"],
+      ["modernEditorTab.activeForeground", "modernEditorTab.activeBackground", 4.5],
+      ["modernEditorTab.hoverForeground", "modernEditorTab.hoverBackground", 4.5],
+      ["modernEditorTab.activeForeground", "modernEditorTab.activeHoverBackground", 4.5],
     ];
     if (variant.endsWith("high_contrast")) {
       pairs.push(["editor.selectionForeground", "editor.selectionBackground", 7]);
@@ -95,6 +104,18 @@ test("modern theme colors are valid and key text and focus states remain legible
       const ratio = chroma.contrast(colors[foreground], composite(colors[background], colors[underlay]));
       assert.ok(ratio >= minimum, `${variant}: ${foreground} on ${background} has contrast ${ratio.toFixed(2)}`);
     }
+  }
+});
+
+test("Modern UI editor tab actions have opaque backgrounds matching their tab state", () => {
+  for (const variant of variants) {
+    const { colors } = getTheme({ theme: variant, name: variant });
+    for (const state of ["active", "hover", "activeHover"]) {
+      const action = colors[`modernEditorTab.${state}ActionBackground`];
+      assert.equal(chroma(action).alpha(), 1, `${variant}: ${state} action opacity`);
+      assert.equal(action, colors[`modernEditorTab.${state}Background`], `${variant}: ${state} action fill`);
+    }
+    assert.equal(chroma(colors["modernEditorTab.selectedActionBackground"]).alpha(), 1, variant);
   }
 });
 
