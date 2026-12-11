@@ -59,7 +59,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
 
     "sideBar.foreground"             : color("fgColor-default"),
     "sideBar.background"             : color("bgColor-inset"),
-    "sideBar.border"                 : color("borderColor-default"),
+    "sideBar.border"                 : color("borderColor-muted"),
     "sideBarTitle.foreground"        : color("fgColor-default"),
     "sideBarSectionHeader.foreground": color("fgColor-default"),
     "sideBarSectionHeader.background": color("bgColor-inset"),
@@ -94,7 +94,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
 
     "statusBar.foreground"             : color("fgColor-muted"),
     "statusBar.background"             : color("bgColor-default"),
-    "statusBar.border"                 : color("borderColor-default"),
+    "statusBar.border"                 : color("borderColor-muted"),
     "statusBar.focusBorder"            : color("focus-outline-color"),
     "statusBar.noFolderBackground"     : color("bgColor-default"),
     "statusBar.debuggingForeground"    : color("fgColor-onEmphasis"),
@@ -184,7 +184,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "minimapSlider.activeBackground"    : lightDark(alpha(scale.gray[4], 0.28), alpha(scale.gray[3], 0.28)),
 
     "panel.background"               : color("bgColor-inset"),
-    "panel.border"                   : color("borderColor-default"),
+    "panel.border"                   : color("borderColor-muted"),
     "panelTitle.activeBorder"        : color("underlineNav-borderColor-active"),
     "panelTitle.activeForeground"    : color("fgColor-default"),
     "panelTitle.inactiveForeground"  : color("fgColor-muted"),

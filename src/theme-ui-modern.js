@@ -7,17 +7,17 @@
 
 function getModernUIColors({ color }) {
   return {
-    "modernUI.shellBackground"        : color("bgColor-inset"),
-    "modernUI.inactiveShellBackground": color("bgColor-inset"),
+    "modernUI.shellBackground"        : color("bgColor-default"),
+    "modernUI.inactiveShellBackground": color("bgColor-default"),
 
     "surface.background": color("bgColor-default"),
     "surface.foreground": color("fgColor-default"),
-    "surface.border"    : color("borderColor-default"),
+    "surface.border"    : color("borderColor-muted"),
 
-    "editor.border"                   : color("borderColor-default"),
-    "modernPanel.border"              : color("borderColor-default"),
-    "panelTitle.connectedTabsBorder"  : color("borderColor-default"),
-    "sideBarTitle.connectedTabsBorder": color("borderColor-default"),
+    "editor.border"                   : color("borderColor-muted"),
+    "modernPanel.border"              : color("borderColor-muted"),
+    "panelTitle.connectedTabsBorder"  : color("borderColor-muted"),
+    "sideBarTitle.connectedTabsBorder": color("borderColor-muted"),
     "modernSash.gripForeground"       : color("fgColor-muted"),
 
     "modernTab.activeBackground": color("control-transparent-bgColor-active"),
@@ -41,7 +41,7 @@ function getModernUIColors({ color }) {
 
     "modernActivityBar.background"        : color("bgColor-inset"),
     "modernActivityBar.inactiveBackground": color("bgColor-inset"),
-    "modernActivityBar.border"            : color("borderColor-default"),
+    "modernActivityBar.border"            : color("borderColor-muted"),
 
     "modernActivityBarItem.activeBackground": color("control-transparent-bgColor-active"),
     "modernActivityBarItem.activeForeground": color("fgColor-default"),
@@ -50,7 +50,7 @@ function getModernUIColors({ color }) {
 
     "modernSideBar.background": color("bgColor-inset"),
     "modernSideBar.foreground": color("fgColor-default"),
-    "modernSideBar.border"    : color("borderColor-default"),
+    "modernSideBar.border"    : color("borderColor-muted"),
 
     "statusBar.inactiveBackground": color("bgColor-default"),
   };
