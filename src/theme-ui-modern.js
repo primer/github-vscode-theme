@@ -20,9 +20,9 @@ function getModernUIColors({ color }) {
     "sideBarTitle.connectedTabsBorder": color("borderColor-muted"),
     "modernSash.gripForeground"       : color("fgColor-muted"),
 
-    "modernTab.activeBackground": color("control-transparent-bgColor-active"),
+    "modernTab.activeBackground": color("bgColor-default"),
     "modernTab.activeForeground": color("fgColor-default"),
-    "modernTab.hoverBackground" : color("control-transparent-bgColor-hover"),
+    "modernTab.hoverBackground" : color("control-bgColor-hover"),
     "modernTab.hoverForeground" : color("fgColor-default"),
 
     "editorGroupHeader.connectedTabsBackground": color("bgColor-inset"),

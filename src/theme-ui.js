@@ -183,7 +183,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "minimapSlider.hoverBackground"     : lightDark(alpha(scale.gray[4], 0.24), alpha(scale.gray[3], 0.24)),
     "minimapSlider.activeBackground"    : lightDark(alpha(scale.gray[4], 0.28), alpha(scale.gray[3], 0.28)),
 
-    "panel.background"               : color("bgColor-inset"),
+    "panel.background"               : color("bgColor-default"),
     "panel.border"                   : color("borderColor-muted"),
     "panelTitle.activeBorder"        : color("underlineNav-borderColor-active"),
     "panelTitle.activeForeground"    : color("fgColor-default"),
