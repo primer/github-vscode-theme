@@ -1,7 +1,6 @@
 const chroma = require("chroma-js");
 const { getColors } = require("./colors");
 const getUIColors = require("./theme-ui");
-const getModernUIColors = require("./theme-ui-modern");
 const getSyntaxColors = require("./theme-syntax");
 
 // Choosing colors from primer/primitives
@@ -46,10 +45,7 @@ function getTheme({ theme, name }) {
 
   return {
     name: name,
-    colors: {
-      ...getUIColors(helpers),
-      ...getModernUIColors(helpers),
-    },
+    colors: getUIColors(helpers),
     semanticHighlighting: true,
     tokenColors: getSyntaxColors(helpers),
   };
