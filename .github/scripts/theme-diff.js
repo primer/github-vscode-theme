@@ -5,6 +5,7 @@ const path = require("path");
 
 function flatten(theme) {
   const entries = new Map();
+  const rules = [];
   for (const [key, value] of Object.entries(theme)) {
     if (key === "colors") {
       for (const [color, hex] of Object.entries(value)) entries.set(`colors › ${color}`, hex);
@@ -16,13 +17,40 @@ function flatten(theme) {
         const count = (seen.get(id) ?? 0) + 1;
         seen.set(id, count);
         if (count > 1) id += ` (#${count})`;
+        rules.push(id);
         for (const [setting, val] of Object.entries(settings)) entries.set(`tokenColors › ${id} › ${setting}`, val);
       }
     } else {
       entries.set(key, JSON.stringify(value));
     }
   }
-  return entries;
+  return { entries, rules };
+}
+
+// Later rules win over earlier ones with equal specificity, so moving a rule can change colors.
+// Rules outside the longest common subsequence of shared rules are the ones that moved.
+function movedRules(before, after) {
+  const a = before.filter((id) => after.includes(id));
+  const b = after.filter((id) => before.includes(id));
+  const lengths = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = b.length - 1; j >= 0; j--) {
+      lengths[i][j] = a[i] === b[j] ? lengths[i + 1][j + 1] + 1 : Math.max(lengths[i + 1][j], lengths[i][j + 1]);
+    }
+  }
+  const stable = new Set();
+  for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+    if (a[i] === b[j]) {
+      stable.add(a[i]);
+      i++;
+      j++;
+    } else if (lengths[i + 1][j] >= lengths[i][j + 1]) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+  return a.filter((id) => !stable.has(id));
 }
 
 function readThemes(dir) {
@@ -47,8 +75,11 @@ function diffThemes(baseDir, headDir) {
       continue;
     }
     const rows = [];
-    for (const key of new Set([...before.keys(), ...after.keys()])) {
-      if (before.get(key) !== after.get(key)) rows.push([key, before.get(key), after.get(key)]);
+    for (const key of new Set([...before.entries.keys(), ...after.entries.keys()])) {
+      if (before.entries.get(key) !== after.entries.get(key)) rows.push([key, before.entries.get(key), after.entries.get(key)]);
+    }
+    for (const id of movedRules(before.rules, after.rules)) {
+      rows.push([`tokenColors › ${id} › (rule position)`, before.rules.indexOf(id) + 1, after.rules.indexOf(id) + 1]);
     }
     if (rows.length) results.push({ file, rows });
   }

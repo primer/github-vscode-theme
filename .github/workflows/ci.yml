@@ -91,7 +91,7 @@ jobs:
         run: |
           marker='<!-- theme-diff -->'
           comment_id=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
-            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1)
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
 
           # Stay quiet unless there is something to report or a previous report to update
           if [ -z "$comment_id" ] && grep -qx 'No changes to the built themes.' theme-diff.md; then
