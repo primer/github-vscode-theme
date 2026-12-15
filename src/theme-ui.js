@@ -57,13 +57,33 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "activityBar.activeBorder"      : color("underlineNav-borderColor-active"),
     "activityBar.border"            : color("borderColor-default"),
 
-    "sideBar.foreground"             : color("fgColor-default"),
-    "sideBar.background"             : color("bgColor-inset"),
-    "sideBar.border"                 : color("borderColor-default"),
-    "sideBarTitle.foreground"        : color("fgColor-default"),
-    "sideBarSectionHeader.foreground": color("fgColor-default"),
-    "sideBarSectionHeader.background": color("bgColor-inset"),
-    "sideBarSectionHeader.border"    : color("borderColor-default"),
+    "modernUI.shellBackground"        : color("bgColor-default"),
+    "modernUI.inactiveShellBackground": color("bgColor-default"),
+    "modernSash.gripForeground"       : color("fgColor-muted"),
+
+    "surface.background": color("bgColor-default"),
+    "surface.foreground": color("fgColor-default"),
+    "surface.border"    : color("borderColor-muted"),
+
+    "modernActivityBar.background"          : color("bgColor-inset"),
+    "modernActivityBar.inactiveBackground"  : color("bgColor-inset"),
+    "modernActivityBar.border"              : color("borderColor-muted"),
+    "modernActivityBarItem.activeBackground": color("control-bgColor-selected"),
+    "modernActivityBarItem.activeForeground": color("fgColor-default"),
+    "modernActivityBarItem.hoverBackground" : color("control-bgColor-hover"),
+    "modernActivityBarItem.hoverForeground" : color("fgColor-default"),
+
+    "sideBar.foreground"              : color("fgColor-default"),
+    "sideBar.background"              : color("bgColor-inset"),
+    "sideBar.border"                  : color("borderColor-muted"),
+    "sideBarTitle.foreground"         : color("fgColor-default"),
+    "sideBarTitle.connectedTabsBorder": color("borderColor-muted"),
+    "sideBarSectionHeader.foreground" : color("fgColor-default"),
+    "sideBarSectionHeader.background" : color("bgColor-inset"),
+    "sideBarSectionHeader.border"     : color("borderColor-default"),
+    "modernSideBar.background"        : color("bgColor-inset"),
+    "modernSideBar.foreground"        : color("fgColor-default"),
+    "modernSideBar.border"            : color("borderColor-muted"),
 
     "list.hoverForeground"            : color("fgColor-default"),
     "list.inactiveSelectionForeground": color("fgColor-default"),
@@ -94,7 +114,8 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
 
     "statusBar.foreground"             : color("fgColor-muted"),
     "statusBar.background"             : color("bgColor-default"),
-    "statusBar.border"                 : color("borderColor-default"),
+    "statusBar.inactiveBackground"     : color("bgColor-default"),
+    "statusBar.border"                 : color("borderColor-muted"),
     "statusBar.focusBorder"            : color("focus-outline-color"),
     "statusBar.noFolderBackground"     : color("bgColor-default"),
     "statusBar.debuggingForeground"    : color("fgColor-onEmphasis"),
@@ -106,9 +127,10 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "statusBarItem.activeBackground"   : alpha(color("fgColor-default"), 0.12),
     "statusBarItem.focusBorder"        : color("focus-outline-color"),
 
-    "editorGroupHeader.tabsBackground": color("bgColor-inset"),
-    "editorGroupHeader.tabsBorder"    : color("borderColor-default"),
-    "editorGroup.border"              : color("borderColor-default"),
+    "editorGroupHeader.tabsBackground"         : color("bgColor-inset"),
+    "editorGroupHeader.connectedTabsBackground": color("bgColor-inset"),
+    "editorGroupHeader.tabsBorder"             : color("borderColor-default"),
+    "editorGroup.border"                       : color("borderColor-default"),
 
     "tab.activeForeground"        : color("fgColor-default"),
     "tab.inactiveForeground"      : color("fgColor-muted"),
@@ -122,6 +144,24 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "tab.unfocusedActiveBorder"   : color("bgColor-default"),
     "tab.activeBorderTop"         : color("underlineNav-borderColor-active"),
 
+    "modernTab.activeBackground": color("bgColor-default"),
+    "modernTab.activeForeground": color("fgColor-default"),
+    "modernTab.hoverBackground" : color("control-bgColor-hover"),
+    "modernTab.hoverForeground" : color("fgColor-default"),
+
+    "modernEditorTab.activeBackground"         : color("bgColor-default"),
+    "modernEditorTab.activeForeground"         : color("fgColor-default"),
+    "modernEditorTab.inactiveBackground"       : color("bgColor-inset"),
+    "modernEditorTab.hoverBackground"          : color("control-bgColor-hover"),
+    "modernEditorTab.hoverForeground"          : color("fgColor-default"),
+    "modernEditorTab.activeHoverBackground"    : color("control-bgColor-hover"),
+
+    // Action backgrounds must be opaque to hide the label beneath unreserved actions.
+    "modernEditorTab.activeActionBackground"     : color("bgColor-default"),
+    "modernEditorTab.hoverActionBackground"      : color("control-bgColor-hover"),
+    "modernEditorTab.activeHoverActionBackground": color("control-bgColor-hover"),
+    "modernEditorTab.selectedActionBackground"   : color("control-bgColor-selected"),
+
     "breadcrumb.foreground"               : color("fgColor-muted"),
     "breadcrumb.focusForeground"          : color("fgColor-default"),
     "breadcrumb.activeSelectionForeground": color("fgColor-muted"),
@@ -129,6 +169,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
 
     "editor.foreground"                 : color("fgColor-default"),
     "editor.background"                 : color("bgColor-default"),
+    "editor.border"                     : color("borderColor-muted"),
     "editorWidget.background"           : color("overlay-bgColor"),
     "editor.foldBackground"             : alpha(color("bgColor-neutral-emphasis"), 0.1),
     "editor.lineHighlightBackground"    : color("codeMirror-activeline-bgColor"),
@@ -183,11 +224,13 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "minimapSlider.hoverBackground"     : lightDark(alpha(scale.gray[4], 0.24), alpha(scale.gray[3], 0.24)),
     "minimapSlider.activeBackground"    : lightDark(alpha(scale.gray[4], 0.28), alpha(scale.gray[3], 0.28)),
 
-    "panel.background"               : color("bgColor-inset"),
-    "panel.border"                   : color("borderColor-default"),
+    "panel.background"               : color("bgColor-default"),
+    "panel.border"                   : color("borderColor-muted"),
+    "modernPanel.border"             : color("borderColor-muted"),
     "panelTitle.activeBorder"        : color("underlineNav-borderColor-active"),
     "panelTitle.activeForeground"    : color("fgColor-default"),
     "panelTitle.inactiveForeground"  : color("fgColor-muted"),
+    "panelTitle.connectedTabsBorder" : color("borderColor-muted"),
     "panelInput.border"              : color("borderColor-default"),
 
     "debugIcon.breakpointForeground": color("fgColor-danger"),
