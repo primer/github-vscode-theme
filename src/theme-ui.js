@@ -1,3 +1,6 @@
+// Theme UI colors mapping
+// Loosely grouped and sorted by foreground > background > border.
+
 function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDarkHighContrast, lightDark, alpha, accentForeground }) {
   return {
     focusBorder          : color("focus-outline-color"),
@@ -5,43 +8,11 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     descriptionForeground: color("fgColor-muted"),
     errorForeground      : color("fgColor-danger"),
 
-    "textLink.foreground"      : accentForeground,
-    "textLink.activeForeground": accentForeground,
-    "textBlockQuote.background": color("bgColor-inset"),
-    "textBlockQuote.border"    : color("borderColor-default"),
-    "textCodeBlock.background" : color("control-transparent-bgColor-active"),
-    "textPreformat.foreground" : color("fgColor-muted"),
-    "textPreformat.background" : color("control-transparent-bgColor-active"),
-    "textSeparator.foreground" : color("borderColor-muted"),
+    // Layout
 
-    "icon.foreground"           : color("fgColor-muted"),
-    "keybindingLabel.foreground": color("fgColor-default"),
-
-    "button.background"     : color("button-primary-bgColor-rest"),
-    "button.foreground"     : color("button-primary-fgColor-rest"),
-    "button.hoverBackground": color("button-primary-bgColor-hover"),
-
-    "button.secondaryBackground"     : color("button-default-bgColor-active"),
-    "button.secondaryForeground"     : color("button-default-fgColor-rest"),
-    "button.secondaryHoverBackground": color("button-default-bgColor-hover"),
-
-    "checkbox.background": color("bgColor-muted"),
-    "checkbox.border"    : color("borderColor-default"),
-
-    "dropdown.background"    : color("overlay-bgColor"),
-    "dropdown.border"        : color("borderColor-default"),
-    "dropdown.foreground"    : color("fgColor-default"),
-    "dropdown.listBackground": color("overlay-bgColor"),
-
-    "input.background"           : color("bgColor-default"),
-    "input.border"               : color("borderColor-default"),
-    "input.foreground"           : color("fgColor-default"),
-    "input.placeholderForeground": color("control-fgColor-placeholder"),
-
-    "badge.foreground": color("fgColor-onEmphasis"),
-    "badge.background": color("bgColor-accent-emphasis"),
-
-    "progressBar.background": color("bgColor-accent-emphasis"),
+    "surface.background": color("bgColor-default"),
+    "surface.foreground": color("fgColor-default"),
+    "surface.border"    : color("borderColor-muted"),
 
     "titleBar.activeForeground"  : color("fgColor-muted"),
     "titleBar.activeBackground"  : color("bgColor-default"),
@@ -57,14 +28,6 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "activityBar.activeBorder"      : color("underlineNav-borderColor-active"),
     "activityBar.border"            : color("borderColor-default"),
 
-    "modernUI.shellBackground"        : color("bgColor-default"),
-    "modernUI.inactiveShellBackground": color("bgColor-default"),
-    "modernSash.gripForeground"       : color("fgColor-muted"),
-
-    "surface.background": color("bgColor-default"),
-    "surface.foreground": color("fgColor-default"),
-    "surface.border"    : color("borderColor-muted"),
-
     "modernActivityBar.background"          : color("bgColor-inset"),
     "modernActivityBar.inactiveBackground"  : color("bgColor-inset"),
     "modernActivityBar.border"              : color("borderColor-muted"),
@@ -72,6 +35,11 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "modernActivityBarItem.activeForeground": color("fgColor-default"),
     "modernActivityBarItem.hoverBackground" : color("control-bgColor-hover"),
     "modernActivityBarItem.hoverForeground" : color("fgColor-default"),
+
+    // (Gap when Layout Density: Default)
+    "modernUI.shellBackground"        : color("bgColor-default"),
+    "modernUI.inactiveShellBackground": color("bgColor-default"),
+    "modernSash.gripForeground"       : color("fgColor-muted"),
 
     "sideBar.foreground"              : color("fgColor-default"),
     "sideBar.background"              : color("bgColor-inset"),
@@ -84,33 +52,6 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "modernSideBar.background"        : color("bgColor-inset"),
     "modernSideBar.foreground"        : color("fgColor-default"),
     "modernSideBar.border"            : color("borderColor-muted"),
-
-    "list.hoverForeground"            : color("fgColor-default"),
-    "list.inactiveSelectionForeground": color("fgColor-default"),
-    "list.activeSelectionForeground"  : color("fgColor-default"),
-    "list.hoverBackground"            : color("control-transparent-bgColor-hover"),
-    "list.inactiveSelectionBackground": color("control-transparent-bgColor-active"),
-    "list.activeSelectionBackground"  : color("control-transparent-bgColor-active"),
-    "list.focusForeground"            : color("fgColor-default"),
-    "list.focusBackground"            : color("bgColor-accent-muted"),
-    "list.inactiveFocusBackground"    : color("bgColor-accent-muted"),
-    "list.highlightForeground"        : accentForeground,
-
-    "tree.indentGuidesStroke": color("borderColor-muted"),
-
-    "notificationCenterHeader.foreground": color("fgColor-muted"),
-    "notificationCenterHeader.background": color("bgColor-muted"),
-    "notifications.foreground"           : color("fgColor-default"),
-    "notifications.background"           : color("overlay-bgColor"),
-    "notifications.border"               : color("borderColor-default"),
-    "notificationsErrorIcon.foreground"  : color("fgColor-danger"),
-    "notificationsWarningIcon.foreground": color("fgColor-attention"),
-    "notificationsInfoIcon.foreground"   : accentForeground,
-
-    "pickerGroup.border"    : color("borderColor-default"),
-    "pickerGroup.foreground": color("fgColor-muted"),
-    "quickInput.background" : color("overlay-bgColor"),
-    "quickInput.foreground" : color("fgColor-default"),
 
     "statusBar.foreground"             : color("fgColor-muted"),
     "statusBar.background"             : color("bgColor-default"),
@@ -127,10 +68,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "statusBarItem.activeBackground"   : alpha(color("fgColor-default"), 0.12),
     "statusBarItem.focusBorder"        : color("focus-outline-color"),
 
-    "editorGroupHeader.tabsBackground"         : color("bgColor-inset"),
-    "editorGroupHeader.connectedTabsBackground": color("bgColor-inset"),
-    "editorGroupHeader.tabsBorder"             : color("borderColor-default"),
-    "editorGroup.border"                       : color("borderColor-default"),
+    // Tabs
 
     "tab.activeForeground"        : color("fgColor-default"),
     "tab.inactiveForeground"      : color("fgColor-muted"),
@@ -166,6 +104,8 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "breadcrumb.focusForeground"          : color("fgColor-default"),
     "breadcrumb.activeSelectionForeground": color("fgColor-muted"),
     "breadcrumbPicker.background"         : color("overlay-bgColor"),
+
+    // Editor
 
     "editor.foreground"                 : color("fgColor-default"),
     "editor.background"                 : color("bgColor-default"),
@@ -209,16 +149,92 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "editorGutter.addedBackground"   : color("borderColor-success-muted"),
     "editorGutter.deletedBackground" : color("borderColor-danger-muted"),
 
+    "editorGroupHeader.tabsBackground"         : color("bgColor-inset"),
+    "editorGroupHeader.connectedTabsBackground": color("bgColor-inset"),
+    "editorGroupHeader.tabsBorder"             : color("borderColor-default"),
+    "editorGroup.border"                       : color("borderColor-default"),
+
+    "editorOverviewRuler.border"        : lightDark(scale.white, scale.black),
+
     "diffEditor.insertedLineBackground": lightDark(alpha(scale.green[1], 0.3), alpha(scale.green[5], 0.15)),
     "diffEditor.insertedTextBackground": lightDark(alpha(scale.green[2], 0.5), alpha(scale.green[3], 0.3)),
     "diffEditor.removedLineBackground" : lightDark(alpha(scale.red[1], 0.3), alpha(scale.red[5], 0.15)),
     "diffEditor.removedTextBackground" : lightDark(alpha(scale.red[3], 0.4), alpha(scale.red[3], 0.3)),
 
+    "tree.indentGuidesStroke": color("borderColor-muted"),
+
+    // Components
+
+    "list.hoverForeground"            : color("fgColor-default"),
+    "list.inactiveSelectionForeground": color("fgColor-default"),
+    "list.activeSelectionForeground"  : color("fgColor-default"),
+    "list.hoverBackground"            : color("control-transparent-bgColor-hover"),
+    "list.inactiveSelectionBackground": color("control-transparent-bgColor-active"),
+    "list.activeSelectionBackground"  : color("control-transparent-bgColor-active"),
+    "list.focusForeground"            : color("fgColor-default"),
+    "list.focusBackground"            : color("bgColor-accent-muted"),
+    "list.inactiveFocusBackground"    : color("bgColor-accent-muted"),
+    "list.highlightForeground"        : accentForeground,
+
+    "notificationCenterHeader.foreground": color("fgColor-muted"),
+    "notificationCenterHeader.background": color("bgColor-muted"),
+    "notifications.foreground"           : color("fgColor-default"),
+    "notifications.background"           : color("overlay-bgColor"),
+    "notifications.border"               : color("borderColor-default"),
+    "notificationsErrorIcon.foreground"  : color("fgColor-danger"),
+    "notificationsWarningIcon.foreground": color("fgColor-attention"),
+    "notificationsInfoIcon.foreground"   : accentForeground,
+
+    "pickerGroup.border"    : color("borderColor-default"),
+    "pickerGroup.foreground": color("fgColor-muted"),
+
+    "quickInput.background" : color("overlay-bgColor"),
+    "quickInput.foreground" : color("fgColor-default"),
+
+    // Controls
+
+    "textLink.foreground"      : accentForeground,
+    "textLink.activeForeground": accentForeground,
+    "textBlockQuote.background": color("bgColor-inset"),
+    "textBlockQuote.border"    : color("borderColor-default"),
+    "textCodeBlock.background" : color("control-transparent-bgColor-active"),
+    "textPreformat.foreground" : color("fgColor-muted"),
+    "textPreformat.background" : color("control-transparent-bgColor-active"),
+    "textSeparator.foreground" : color("borderColor-muted"),
+
+    "icon.foreground"           : color("fgColor-muted"),
+    "keybindingLabel.foreground": color("fgColor-default"),
+
+    "button.background"     : color("button-primary-bgColor-rest"),
+    "button.foreground"     : color("button-primary-fgColor-rest"),
+    "button.hoverBackground": color("button-primary-bgColor-hover"),
+
+    "button.secondaryBackground"     : color("button-default-bgColor-active"),
+    "button.secondaryForeground"     : color("button-default-fgColor-rest"),
+    "button.secondaryHoverBackground": color("button-default-bgColor-hover"),
+
+    "checkbox.background": color("bgColor-muted"),
+    "checkbox.border"    : color("borderColor-default"),
+
+    "dropdown.background"    : color("overlay-bgColor"),
+    "dropdown.border"        : color("borderColor-default"),
+    "dropdown.foreground"    : color("fgColor-default"),
+    "dropdown.listBackground": color("overlay-bgColor"),
+
+    "input.background"           : color("bgColor-default"),
+    "input.border"               : color("borderColor-default"),
+    "input.foreground"           : color("fgColor-default"),
+    "input.placeholderForeground": color("control-fgColor-placeholder"),
+
+    "badge.foreground": color("fgColor-onEmphasis"),
+    "badge.background": color("bgColor-accent-emphasis"),
+
+    "progressBar.background": color("bgColor-accent-emphasis"),
+
     "scrollbar.shadow"                  : alpha(scale.gray[5], 0.2),
     "scrollbarSlider.background"        : lightDark(alpha(scale.gray[4], 0.2), alpha(scale.gray[3], 0.2)),
     "scrollbarSlider.hoverBackground"   : lightDark(alpha(scale.gray[4], 0.24), alpha(scale.gray[3], 0.24)),
     "scrollbarSlider.activeBackground"  : lightDark(alpha(scale.gray[4], 0.28), alpha(scale.gray[3], 0.28)),
-    "editorOverviewRuler.border"        : lightDark(scale.white, scale.black),
 
     "minimapSlider.background"          : lightDark(alpha(scale.gray[4], 0.2), alpha(scale.gray[3], 0.2)),
     "minimapSlider.hoverBackground"     : lightDark(alpha(scale.gray[4], 0.24), alpha(scale.gray[3], 0.24)),
@@ -282,6 +298,8 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "symbolIcon.variableForeground": lightDark( scale.orange[6], scale.orange[3]),
     "symbolIcon.constantForeground": lightDark( scale.green[6], scale.green[2]),
 
+    // Terminal
+
     "terminal.foreground": color("fgColor-default"),
     'terminal.ansiBlack':
       themes({
@@ -344,8 +362,11 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "peekViewEditor.background"              : onlyDark(color("control-transparent-bgColor-hover")),
     "peekViewResult.background"              : onlyDark(scale.gray[9]),
 
+    // Pages
+
     "settings.headerForeground"        : color("fgColor-default"),
     "settings.modifiedItemIndicator"   : color("borderColor-attention-muted"),
+
     "welcomePage.buttonBackground"     : color("button-default-bgColor-rest"),
     "welcomePage.buttonHoverBackground": color("button-default-bgColor-hover"),
   };
