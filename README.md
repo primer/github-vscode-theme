@@ -34,7 +34,7 @@ To override this (or any other) theme in your personal config file, please follo
    - **UI**: For all changes to the "outer UI", like (status bar, file navigation etc.), take a look at the [Theme Color](https://code.visualstudio.com/api/references/theme-color) reference.
    - **Syntax**: For changes to the "code highlighting", examine the syntax scopes by invoking the [`Developer: Inspect Editor Tokens and Scopes`](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide#scope-inspector) command from the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on Mac) in the Extension Development Host window.
 6. Run `npm run build` to update the theme and `npm test` to check the generated colors and key contrast combinations. You can also run `npm start` instead to automatically rebuild the theme while making changes and no reloading should be necessary.
-7. Once you're happy, commit your changes and open a PR.
+7. Once you're happy, commit your changes and open a PR. The generated themes aren't committed, but CI builds them for both the base branch and your PR and reports any changed values in a PR comment (or the workflow run summary for PRs from forks). No comment means the built themes are unchanged.
 
 Note:
 

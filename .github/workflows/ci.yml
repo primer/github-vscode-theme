@@ -36,3 +36,71 @@ jobs:
 
       - name: Package extension
         run: npm run package
+
+  theme-diff:
+    name: Theme diff
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v7
+        with:
+          path: head
+          persist-credentials: false
+
+      - name: Checkout base branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: head/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            head/package-lock.json
+            base/package-lock.json
+
+      # Both sides install their own dependencies so that @primer/primitives bumps show up in the diff
+      - name: Build base themes
+        working-directory: base
+        run: npm ci && npm run build
+
+      - name: Build pull request themes
+        working-directory: head
+        run: npm ci && npm run build
+
+      - name: Diff themes
+        run: |
+          node head/.github/scripts/theme-diff.js base/themes head/themes >> "$GITHUB_STEP_SUMMARY"
+          node head/.github/scripts/theme-diff.js base/themes head/themes --max-length 60000 > theme-diff.md
+
+      # Fork PRs get a read-only token, so they only get the job summary
+      - name: Comment on pull request
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          marker='<!-- theme-diff -->'
+          comment_id=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1)
+
+          # Stay quiet unless there is something to report or a previous report to update
+          if [ -z "$comment_id" ] && grep -qx 'No changes to the built themes.' theme-diff.md; then
+            exit 0
+          fi
+
+          printf '%s\n## Theme diff\n\n%s' "$marker" "$(cat theme-diff.md)" > comment.md
+          if [ -n "$comment_id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$comment_id" -F body=@comment.md > /dev/null
+          else
+            gh api --method POST "repos/$REPO/issues/$PR_NUMBER/comments" -F body=@comment.md > /dev/null
+          fi
