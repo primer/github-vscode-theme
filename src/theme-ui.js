@@ -175,8 +175,9 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "editor.wordHighlightBorder"          : alpha(scale.green[3], 0.1),
     "editor.wordHighlightStrongBorder"    : alpha(scale.green[3], 0.1),
 
-    "editor.findMatchBackground"          : alpha(scale.yellow[2], 0.8), // current search match
-    "editor.findMatchHighlightBackground" : alpha(scale.yellow[1], 0.5), // other search matches
+    "editor.findMatchForeground"          : color("fgColor-onEmphasis"),
+    "editor.findMatchBackground"          : color("bgColor-attention-emphasis"), // current search match
+    "editor.findMatchHighlightBackground" : lightDark(alpha(scale.yellow[1], 0.3), alpha(scale.yellow[1], 0.2)), // other search matches
 
     "editor.linkedEditingBackground": alpha(accentForeground, 0.07),
 
