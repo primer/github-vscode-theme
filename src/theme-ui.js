@@ -148,38 +148,41 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
 
     // Editor
 
-    "editor.foreground"    : color("fgColor-default"),
-    "editor.background"    : color("bgColor-default"),
-    "editor.foldBackground": alpha(color("bgColor-neutral-emphasis"), 0.1),
+    "editor.foreground"    : color("codeMirror-fgColor"),
+    "editor.background"    : color("codeMirror-bgColor"),
+    "editor.foldBackground": alpha(color("bgColor-neutral-muted"), 0.12), // folded lines
     "editor.border"        : color("borderColor-muted"),
 
     "editorLineNumber.foreground"      : color("codeMirror-lineNumber-fgColor"),
     "editorLineNumber.activeForeground": color("fgColor-default"),
 
     "editorCursor.foreground"    : accentForeground,
-    "editorWhitespace.foreground": lightDark(scale.gray[3], scale.gray[5]),
+    "editorWhitespace.foreground": alpha(color("fgColor-default"), 0.4),
 
     "editorIndentGuide.background"      : alpha(color("fgColor-default"), 0.12),
     "editorIndentGuide.activeBackground": alpha(color("fgColor-default"), 0.24),
 
-    "editor.lineHighlightBackground": color("codeMirror-activeline-bgColor"),
+    "editor.lineHighlightBackground": color("bgColor-muted"), // codeMirror-activeline-bgColor feels too strong
     "editor.lineHighlightBorder"    : onlyDarkHighContrast(accentForeground),
 
     "editor.selectionForeground"         : onlyHighContrast(color("fgColor-onEmphasis")),
-    "editor.selectionBackground"         : onlyHighContrast(color("bgColor-emphasis")) ?? alpha(accentForeground, 0.2),
-    "editor.inactiveSelectionBackground" : onlyHighContrast(color("bgColor-neutral-emphasis")) ?? alpha(accentForeground, 0.07),
-    "editor.selectionHighlightBackground": alpha(scale.green[3], 0.25),
+    "editor.selectionBackground"         : onlyHighContrast(color("bgColor-emphasis")) ?? color("codeMirror-selection-bgColor"),
+    "editor.inactiveSelectionBackground" : onlyHighContrast(color("bgColor-neutral-emphasis")) ?? alpha(color("codeMirror-selection-bgColor"), 0.15),
+    "editor.selectionHighlightBackground": alpha(scale.green[3], 0.1), // same content as the selection
 
-    "editor.findMatchBackground"          : color("bgColor-attention-emphasis"),
-    "editor.findMatchHighlightBackground" : alpha(scale.yellow[1], 0.5),
-    "editor.linkedEditingBackground"      : alpha(accentForeground, 0.07),
-    "editor.wordHighlightBackground"      : alpha(color("control-transparent-bgColor-hover"), 0.5),
-    "editor.wordHighlightStrongBackground": alpha(color("control-transparent-bgColor-active"), 0.3),
-    "editor.wordHighlightBorder"          : alpha(color("control-transparent-bgColor-active"), 0.6),
-    "editor.wordHighlightStrongBorder"    : alpha(color("control-transparent-bgColor-active"), 0.6),
+    "editor.wordHighlightBackground"      : alpha(scale.green[3], 0.1),
+    "editor.wordHighlightStrongBackground": alpha(scale.green[3], 0.1),
+    "editor.wordHighlightBorder"          : alpha(scale.green[3], 0.1),
+    "editor.wordHighlightStrongBorder"    : alpha(scale.green[3], 0.1),
 
-    "editorBracketMatch.background": alpha(scale.green[3], 0.25),
-    "editorBracketMatch.border"    : alpha(scale.green[3], 0.6),
+    "editor.findMatchForeground"          : color("fgColor-onEmphasis"),
+    "editor.findMatchBackground"          : color("bgColor-attention-emphasis"), // current search match
+    "editor.findMatchHighlightBackground" : lightDark(alpha(scale.yellow[1], 0.3), alpha(scale.yellow[1], 0.2)), // other search matches
+
+    "editor.linkedEditingBackground": alpha(accentForeground, 0.07),
+
+    "editorBracketMatch.background": alpha(scale.green[3], 0.1),
+    "editorBracketMatch.border"    : alpha(scale.green[3], 0.8),
 
     "editorBracketHighlight.foreground1"                 : lightDark(scale.blue[5], scale.blue[2]),
     "editorBracketHighlight.foreground2"                 : lightDark(scale.green[5], scale.green[2]),
