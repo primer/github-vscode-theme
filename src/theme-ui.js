@@ -166,7 +166,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
     "editor.lineHighlightBorder"    : onlyDarkHighContrast(accentForeground),
 
     "editor.selectionForeground"         : onlyHighContrast(color("fgColor-onEmphasis")),
-    "editor.selectionBackground"         : color("codeMirror-selection-bgColor"),
+    "editor.selectionBackground"         : onlyHighContrast(color("bgColor-emphasis")) ?? color("codeMirror-selection-bgColor"),
     "editor.inactiveSelectionBackground" : alpha(color("codeMirror-selection-bgColor"), 0.15),
     "editor.selectionHighlightBackground": alpha(scale.green[3], 0.1), // same content as the selection
 
