@@ -150,7 +150,7 @@ function getUIColors({ color, scale, themes, onlyDark, onlyHighContrast, onlyDar
 
     "editor.foreground"    : color("codeMirror-fgColor"),
     "editor.background"    : color("codeMirror-bgColor"),
-    "editor.foldBackground": color("bgColor-muted"), // folded lines
+    "editor.foldBackground": alpha(color("bgColor-neutral-muted"), 0.12), // folded lines
     "editor.border"        : color("borderColor-muted"),
 
     "editorLineNumber.foreground"      : color("codeMirror-lineNumber-fgColor"),
