@@ -1,5 +1,19 @@
 # github-vscode-theme
 
+## 6.7.0
+
+### Minor Changes
+
+- [#473](https://github.com/primer/github-vscode-theme/pull/473) [`00edb0f`](https://github.com/primer/github-vscode-theme/commit/00edb0f666f6d66e065a81cd5a792b9c089d0b08) Thanks [@simurai](https://github.com/simurai)! - Update editor colors to be more subtle
+
+- [#469](https://github.com/primer/github-vscode-theme/pull/469) [`a3562d7`](https://github.com/primer/github-vscode-theme/commit/a3562d7d16da00f0a74ca1f3c2dfc85fb7cbb61f) Thanks [@simurai](https://github.com/simurai)! - Add Modern UI colors
+
+### Patch Changes
+
+- [#472](https://github.com/primer/github-vscode-theme/pull/472) [`641c190`](https://github.com/primer/github-vscode-theme/commit/641c190a8a18d9a4d87dc448af82b90376499d71) Thanks [@simurai](https://github.com/simurai)! - Group + sort UI tokens. Also: Restore editor selection colors in non-high-contrast themes
+
+- [#471](https://github.com/primer/github-vscode-theme/pull/471) [`ac84b62`](https://github.com/primer/github-vscode-theme/commit/ac84b62100b5b273a7f46610b2ce2dbcd2a9ba7a) Thanks [@simurai](https://github.com/simurai)! - Add theme diff to PRs
+
 ## 6.6.1
 
 ### Patch Changes
