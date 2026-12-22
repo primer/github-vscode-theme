@@ -67,7 +67,7 @@ final class Inventory<T extends Comparable<T>> implements Iterable<T> {
         float ratio = 3.14f;
         char letter = 'x';
         boolean valid = SKU.matcher("ABC-123").matches() && !false;
-        String text = """
+        CharSequence text = """
             Text block with "quotes"
             and\ttabs
             """;
