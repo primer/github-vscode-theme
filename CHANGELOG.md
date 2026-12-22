@@ -1,5 +1,15 @@
 # github-vscode-theme
 
+## 6.8.0
+
+### Minor Changes
+
+- [#474](https://github.com/primer/github-vscode-theme/pull/474) [`1c5c27b`](https://github.com/primer/github-vscode-theme/commit/1c5c27bd3e872dbabb0b4b8425b7819c19ea3daa) Thanks [@simurai](https://github.com/simurai)! - Use Primer `prettylights` syntax tokens for invalid code, carriage returns, Markdown markup, diffs, links, and import/storage modifiers so syntax colors match GitHub
+
+### Patch Changes
+
+- [#476](https://github.com/primer/github-vscode-theme/pull/476) [`f3daf38`](https://github.com/primer/github-vscode-theme/commit/f3daf3848703ee1842fe46c08bf3e4e404f9e38d) Thanks [@simurai](https://github.com/simurai)! - Add fixtures with code examples for a few popular languages
+
 ## 6.7.0
 
 ### Minor Changes
