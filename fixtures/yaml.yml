@@ -1,0 +1,43 @@
+# YAML comment
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NODE_VERSION: 20
+  DEBUG: false
+  EMPTY: null
+  RATIO: 3.14
+  QUOTED: "double \"quoted\" string"
+  SINGLE: 'single quoted'
+
+defaults: &defaults
+  runs-on: ubuntu-latest
+  timeout-minutes: 10
+
+jobs:
+  test:
+    <<: *defaults
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: npm ci
+      - name: Multi-line script
+        run: |
+          npm run build
+          npm test -- --reporter=spec
+      - name: Folded text
+        if: ${{ github.event_name == 'push' }}
+        run: >
+          echo "This is folded
+          into one line"
+---
+second_document: !!str 123
+dates:
+  - 2024-01-01
+  - ~

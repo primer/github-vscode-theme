@@ -7,5 +7,6 @@ node_modules/**
 package-lock.json
 src/**
 test/**
+fixtures/**
 build/**
 .nvmrc
