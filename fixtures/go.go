@@ -91,8 +91,6 @@ func Classify(value interface{}) string {
 		if pattern.MatchString(v) {
 			return "phone"
 		}
-		fallthrough
-	default:
-		return fmt.Sprint(v, 'x', 0x1F, 1e3, true)
 	}
+	return fmt.Sprint(value, 'x', 0x1F, 1e3, true)
 }
