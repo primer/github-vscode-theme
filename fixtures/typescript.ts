@@ -61,10 +61,12 @@ abstract class Repository<T extends User> implements Iterable<T> {
   }
 }
 
-function log(target: unknown, key: string, descriptor: PropertyDescriptor) {
-  const original = descriptor.value;
-  descriptor.value = function (...args: any[]) {
-    console.log(`Calling ${key} with`, args);
+function log<This, Args extends unknown[], Result>(
+  original: (this: This, ...args: Args) => Result,
+  context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Result>,
+) {
+  return function (this: This, ...args: Args): Result {
+    console.log(`Calling ${String(context.name)} with`, args);
     return original.apply(this, args);
   };
 }
