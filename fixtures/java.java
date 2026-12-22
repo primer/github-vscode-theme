@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
  * @param <T> the item type
  */
 @SuppressWarnings("unchecked")
-public final class Inventory<T extends Comparable<T>> implements Iterable<T> {
+final class Inventory<T extends Comparable<T>> implements Iterable<T> {
     public static final int MAX_ITEMS = 1_000;
     private static final Pattern SKU = Pattern.compile("^[A-Z]{3}-\\d+$");
 
