@@ -40,7 +40,6 @@ function getSyntaxColors({ color, scale, lightDark }) {
     },
     {
       scope: [
-        "variable.parameter.function",
         "meta.jsx.children",
         "meta.block",
         "meta.tag.attributes",
@@ -87,12 +86,13 @@ function getSyntaxColors({ color, scale, lightDark }) {
     },
     {
       scope: [
+        "variable.parameter.function",
         "storage.modifier.package",
         "storage.modifier.import",
         "storage.type.java",
       ],
       settings: {
-        foreground: color("fgColor-default"),
+        foreground: color("prettylights-syntax-storageModifierImport")
       },
     },
     {
@@ -125,62 +125,63 @@ function getSyntaxColors({ color, scale, lightDark }) {
     {
       scope: "variable.other",
       settings: {
-        foreground: color("fgColor-default"),
+        foreground: color("prettylights-syntax-storageModifierImport")
       },
     },
     {
       scope: "invalid.broken",
       settings: {
         fontStyle: "italic",
-        foreground: lightDark(scale.red[7], scale.red[2])
+        foreground: color("prettylights-syntax-bracketHighlighterUnmatched")
       },
     },
     {
       scope: "invalid.deprecated",
       settings: {
         fontStyle: "italic",
-        foreground: lightDark(scale.red[7], scale.red[2])
+        foreground: color("prettylights-syntax-bracketHighlighterUnmatched")
       },
     },
     {
       scope: "invalid.illegal",
       settings: {
         fontStyle: "italic",
-        foreground: lightDark(scale.red[7], scale.red[2])
+        background: color("prettylights-syntax-invalidIllegal-bg"),
+        foreground: color("prettylights-syntax-invalidIllegal-text")
       },
     },
     {
       scope: "invalid.unimplemented",
       settings: {
         fontStyle: "italic",
-        foreground: lightDark(scale.red[7], scale.red[2])
+        foreground: color("prettylights-syntax-bracketHighlighterUnmatched")
       },
     },
     {
       scope: "carriage-return",
       settings: {
         fontStyle: "italic underline",
-        background: lightDark(scale.red[5], scale.red[3]),
-        foreground: lightDark(scale.gray[0], scale.gray[0]),
+        background: color("prettylights-syntax-carriageReturn-bg"),
+        foreground: color("prettylights-syntax-carriageReturn-text"),
         content: "^M",
       },
     },
     {
       scope: "message.error",
       settings: {
-        foreground: lightDark(scale.red[7], scale.red[2])
+        foreground: color("prettylights-syntax-bracketHighlighterUnmatched")
       },
     },
     {
       scope: "string variable",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
       scope: ["source.regexp", "string.regexp"],
       settings: {
-        foreground: lightDark(scale.blue[8], scale.blue[1])
+        foreground: color("prettylights-syntax-string")
       },
     },
     {
@@ -191,7 +192,7 @@ function getSyntaxColors({ color, scale, lightDark }) {
         "string.regexp string.regexp.arbitrary-repitition",
       ],
       settings: {
-        foreground: lightDark(scale.blue[8], scale.blue[1])
+        foreground: color("prettylights-syntax-string")
       },
     },
     {
@@ -204,13 +205,13 @@ function getSyntaxColors({ color, scale, lightDark }) {
     {
       scope: "support.constant",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
       scope: "support.variable",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
@@ -222,40 +223,40 @@ function getSyntaxColors({ color, scale, lightDark }) {
     {
       scope: "meta.module-reference",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
       scope: "punctuation.definition.list.begin.markdown",
       settings: {
-        foreground: lightDark(scale.orange[6], scale.orange[2])
+        foreground: color("prettylights-syntax-markup-list")
       },
     },
     {
       scope: ["markup.heading", "markup.heading entity.name"],
       settings: {
         fontStyle: "bold",
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-markup-heading")
       },
     },
     {
       scope: "markup.quote",
       settings: {
-        foreground: lightDark(scale.green[6], scale.green[1])
+        foreground: color("prettylights-syntax-entityTag")
       },
     },
     {
       scope: "markup.italic",
       settings: {
         fontStyle: "italic",
-        foreground: color("fgColor-default"),
+        foreground: color("prettylights-syntax-markup-italic"),
       },
     },
     {
       scope: "markup.bold",
       settings: {
         fontStyle: "bold",
-        foreground: color("fgColor-default"),
+        foreground: color("prettylights-syntax-markup-bold"),
       },
     },
     {
@@ -273,7 +274,7 @@ function getSyntaxColors({ color, scale, lightDark }) {
     {
       scope: "markup.inline.raw",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
@@ -283,8 +284,8 @@ function getSyntaxColors({ color, scale, lightDark }) {
         "punctuation.definition.deleted",
       ],
       settings: {
-        background: lightDark(scale.red[0], scale.red[9]),
-        foreground: lightDark(scale.red[7], scale.red[2])
+        background: color("prettylights-syntax-markup-deleted-bg"),
+        foreground: color("prettylights-syntax-markup-deleted-text")
       },
     },
     {
@@ -300,22 +301,22 @@ function getSyntaxColors({ color, scale, lightDark }) {
         "punctuation.definition.inserted",
       ],
       settings: {
-        background: lightDark(scale.green[0], scale.green[9]),
-        foreground: lightDark(scale.green[6], scale.green[1])
+        background: color("prettylights-syntax-markup-inserted-bg"),
+        foreground: color("prettylights-syntax-markup-inserted-text")
       },
     },
     {
       scope: ["markup.changed", "punctuation.definition.changed"],
       settings: {
-        background: lightDark(scale.orange[1], scale.orange[8]),
-        foreground: lightDark(scale.orange[6], scale.orange[2])
+        background: color("prettylights-syntax-markup-changed-bg"),
+        foreground: color("prettylights-syntax-markup-changed-text")
       },
     },
     {
       scope: ["markup.ignored", "markup.untracked"],
       settings: {
-        foreground: lightDark(scale.gray[1], scale.gray[8]),
-        background: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-markup-ignored-text"),
+        background: color("prettylights-syntax-markup-ignored-bg")
       },
     },
     {
@@ -328,20 +329,20 @@ function getSyntaxColors({ color, scale, lightDark }) {
     {
       scope: "meta.diff.header",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
       scope: "meta.separator",
       settings: {
         fontStyle: "bold",
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-markup-heading")
       },
     },
     {
       scope: "meta.output",
       settings: {
-        foreground: lightDark(scale.blue[6], scale.blue[2])
+        foreground: color("prettylights-syntax-constant")
       },
     },
     {
@@ -360,13 +361,14 @@ function getSyntaxColors({ color, scale, lightDark }) {
     {
       scope: "brackethighlighter.unmatched",
       settings: {
-        foreground: lightDark(scale.red[7], scale.red[2])
+        foreground: color("prettylights-syntax-bracketHighlighterUnmatched")
       },
     },
     {
       scope: ["constant.other.reference.link", "string.other.link"],
       settings: {
-        foreground: lightDark(scale.blue[8], scale.blue[1]),
+        fontStyle: "underline",
+        foreground: color("prettylights-syntax-constantOtherReferenceLink"),
       },
     },
     {

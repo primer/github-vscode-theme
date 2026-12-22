@@ -46,6 +46,13 @@ test("modern themes use current Primer semantic and syntax tokens", () => {
     "entity.name.function": "prettylights-syntax-entity",
     "entity.name.tag": "prettylights-syntax-entityTag",
     string: "prettylights-syntax-string",
+    "invalid.illegal": "prettylights-syntax-invalidIllegal-text",
+    "brackethighlighter.unmatched": "prettylights-syntax-bracketHighlighterUnmatched",
+    "punctuation.definition.list.begin.markdown": "prettylights-syntax-markup-list",
+    "markup.heading": "prettylights-syntax-markup-heading",
+    "markup.deleted": "prettylights-syntax-markup-deleted-text",
+    "markup.ignored": "prettylights-syntax-markup-ignored-text",
+    "storage.modifier.import": "prettylights-syntax-storageModifierImport",
   };
 
   for (const variant of variants) {
