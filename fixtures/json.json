@@ -1,0 +1,17 @@
+{
+  "name": "fixture",
+  "version": "1.0.0",
+  "private": true,
+  "count": 42,
+  "ratio": -3.14e2,
+  "nothing": null,
+  "escaped": "Tab\tquote\" unicode \u00e9",
+  "tags": ["alpha", "beta", "gamma"],
+  "nested": {
+    "enabled": false,
+    "items": [
+      { "id": 1, "label": "First" },
+      { "id": 2, "label": "Second" }
+    ]
+  }
+}

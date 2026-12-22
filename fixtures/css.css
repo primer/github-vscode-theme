@@ -1,0 +1,67 @@
+/* CSS comment */
+@import url("reset.css") layer(reset);
+@charset "utf-8";
+
+:root {
+  --color-fg: #1f2328;
+  --color-accent: rgb(9 105 218 / 100%);
+  --spacing: calc(1rem + 2px);
+  --font-stack: -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font: 400 16px/1.5 var(--font-stack);
+  color: var(--color-fg, black);
+}
+
+#main > .card:not(.hidden) + .card ~ p,
+a[href^="https://"]:hover,
+input[type="checkbox"]:checked::after {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing) 2em;
+  padding: 0 0.5rem !important;
+  background: linear-gradient(135deg, hsl(210deg 100% 50%) 0%, transparent 100%);
+  transition: transform 200ms ease-in-out, opacity 0.3s;
+  transform: translate(-50%, 10px) rotate(45deg);
+  content: "\201C";
+}
+
+@media (prefers-color-scheme: dark) and (min-width: 768px) {
+  :root {
+    --color-fg: #f0f6fc;
+  }
+}
+
+@supports (display: grid) {
+  .layout {
+    display: grid;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.card {
+  &:hover {
+    outline: 2px solid currentColor;
+  }
+
+  .title {
+    font-weight: bold;
+  }
+}

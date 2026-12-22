@@ -1,0 +1,20 @@
+diff --git a/src/greet.js b/src/greet.js
+index 3b18e51..a9c2d4f 100644
+--- a/src/greet.js
++++ b/src/greet.js
+@@ -1,7 +1,8 @@
+ const MAX = 10;
+ 
+-function greet(name) {
+-  return "Hello " + name;
++function greet(name, greeting = "Hello") {
++  // Use a template literal
++  return `${greeting}, ${name}!`;
+ }
+ 
+ module.exports = greet;
+@@ -20,2 +21,2 @@ function farewell(name) {
+-  console.log("Bye");
++  console.log(`Bye, ${name}`);
+ }
+\ No newline at end of file

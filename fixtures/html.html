@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML fixture &mdash; syntax</title>
+    <link rel="stylesheet" href="css.css" />
+    <style>
+      body { font-family: system-ui, sans-serif; color: #1f2328; }
+      .highlight:hover { background-color: rgb(255 255 0 / 50%); }
+    </style>
+  </head>
+  <body class="page" data-theme="dark">
+    <!-- HTML comment -->
+    <header id="top">
+      <h1>Hello <em>world</em> &amp; <strong>friends</strong></h1>
+      <nav>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="#section">Jump</a>
+      </nav>
+    </header>
+
+    <main>
+      <form action="/search" method="get">
+        <label for="query">Search</label>
+        <input id="query" name="q" type="search" placeholder="Search…" required autofocus />
+        <select name="sort">
+          <option value="new" selected>Newest</option>
+          <option value="old">Oldest</option>
+        </select>
+        <button type="submit" disabled>Go</button>
+      </form>
+
+      <table>
+        <thead><tr><th scope="col">Name</th><th>Price</th></tr></thead>
+        <tbody><tr><td>Hammer</td><td>$12.50</td></tr></tbody>
+      </table>
+
+      <img src="icon.png" alt="Icon" width="32" height="32" />
+      <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" /></svg>
+    </main>
+
+    <script type="module">
+      const button = document.querySelector("button[type=submit]");
+      document.getElementById("query").addEventListener("input", (event) => {
+        button.disabled = event.target.value.trim() === "";
+      });
+    </script>
+  </body>
+</html>
