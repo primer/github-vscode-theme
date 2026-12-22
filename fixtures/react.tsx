@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Button } from "./Button";
+
+function Button({ variant, ...props }: React.ComponentPropsWithoutRef<"button"> & { variant: "primary" }) {
+  return <button type="button" data-variant={variant} {...props} />;
+}
 
 type Props = {
   title: string;
