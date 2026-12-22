@@ -49,7 +49,6 @@ test("modern themes use current Primer semantic and syntax tokens", () => {
     "invalid.illegal": "prettylights-syntax-invalidIllegal-text",
     "brackethighlighter.unmatched": "prettylights-syntax-bracketHighlighterUnmatched",
     "punctuation.definition.list.begin.markdown": "prettylights-syntax-markup-list",
-    "markup.heading": "prettylights-syntax-markup-heading",
     "markup.deleted": "prettylights-syntax-markup-deleted-text",
     "markup.ignored": "prettylights-syntax-markup-ignored-text",
     "storage.modifier.import": "prettylights-syntax-storageModifierImport",
@@ -63,6 +62,13 @@ test("modern themes use current Primer semantic and syntax tokens", () => {
     }
     for (const [scope, token] of Object.entries(syntaxTokens)) {
       assert.equal(syntaxColor(theme, scope), chroma(tokens[token].value).hex(), `${variant}: ${scope}`);
+    }
+    const headingToken = variant.startsWith("dark") ? "prettylights-syntax-constant" : "prettylights-syntax-markup-heading";
+    for (const scope of ["markup.heading", "meta.separator"]) {
+      const heading = syntaxColor(theme, scope);
+      assert.equal(heading, chroma(tokens[headingToken].value).hex(), `${variant}: ${scope}`);
+      const ratio = chroma.contrast(heading, theme.colors["editor.background"]);
+      assert.ok(ratio >= 4.5, `${variant}: ${scope} has contrast ${ratio.toFixed(2)}`);
     }
   }
 });

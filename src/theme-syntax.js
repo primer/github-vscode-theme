@@ -1,4 +1,10 @@
 function getSyntaxColors({ color, scale, lightDark }) {
+  // Primer's dark markup-heading token (blue 5) is too low contrast on dark editor backgrounds.
+  const markupHeading = lightDark(
+    color("prettylights-syntax-markup-heading"),
+    color("prettylights-syntax-constant")
+  );
+
   return [
     {
       scope: ["comment", "punctuation.definition.comment", "string.comment"],
@@ -236,7 +242,7 @@ function getSyntaxColors({ color, scale, lightDark }) {
       scope: ["markup.heading", "markup.heading entity.name"],
       settings: {
         fontStyle: "bold",
-        foreground: color("prettylights-syntax-markup-heading")
+        foreground: markupHeading
       },
     },
     {
@@ -336,7 +342,7 @@ function getSyntaxColors({ color, scale, lightDark }) {
       scope: "meta.separator",
       settings: {
         fontStyle: "bold",
-        foreground: color("prettylights-syntax-markup-heading")
+        foreground: markupHeading
       },
     },
     {
